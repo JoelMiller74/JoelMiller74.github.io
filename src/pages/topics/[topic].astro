@@ -1,0 +1,154 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import Header from '../../components/Header.astro';
+import { SITE_TITLE, TOPICS } from '../../consts';
+
+export function getStaticPaths() {
+	return TOPICS.map((topic) => ({
+		params: { topic: topic.slug },
+		props: { topic },
+	}));
+}
+
+const { topic } = Astro.props;
+
+const posts = (
+	await getCollection('blog', ({ data }) => !data.draft && data.category === topic.name)
+).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`${topic.name} — ${SITE_TITLE}`} description={topic.description} />
+		<style>
+			.page-header {
+				margin-bottom: 1.75em;
+			}
+			.page-header p {
+				color: rgb(var(--gray));
+				margin: 0.4em 0 0;
+			}
+			.topic-filters {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.5em;
+				margin-bottom: 2em;
+			}
+			.topic-pill {
+				display: inline-block;
+				padding: 0.35em 0.85em;
+				border-radius: 999px;
+				font-size: 0.85rem;
+				font-weight: 700;
+				text-decoration: none;
+				border: 1px solid rgb(var(--gray-light));
+				background: var(--surface);
+				color: rgb(var(--gray-dark));
+				transition: all 0.15s ease;
+			}
+			.topic-pill:hover,
+			.topic-pill.active {
+				background: var(--accent);
+				border-color: var(--accent);
+				color: #ffffff;
+			}
+			.post-list {
+				list-style: none;
+				margin: 0;
+				padding: 0;
+				display: flex;
+				flex-direction: column;
+				gap: 1.1rem;
+			}
+			.post-card {
+				background: var(--surface);
+				border: 1px solid rgb(var(--gray-light));
+				border-radius: 10px;
+				padding: 1.35em 1.5em;
+				transition: border-color 0.15s ease, box-shadow 0.15s ease;
+			}
+			.post-card:hover {
+				border-color: var(--accent);
+				box-shadow: var(--box-shadow);
+			}
+			.post-meta {
+				display: flex;
+				align-items: center;
+				gap: 0.75em;
+				font-size: 0.85rem;
+				color: rgb(var(--gray));
+				margin-bottom: 0.45em;
+			}
+			.post-card h2 {
+				font-size: 1.35em;
+				margin: 0 0 0.35em;
+			}
+			.post-card h2 a {
+				color: rgb(var(--black));
+				text-decoration: none;
+			}
+			.post-card h2 a:hover {
+				color: var(--accent);
+			}
+			.post-card p {
+				margin: 0;
+				color: rgb(var(--gray));
+				font-size: 0.95em;
+			}
+			.empty {
+				background: var(--surface);
+				border: 1px dashed rgb(var(--gray-light));
+				border-radius: 10px;
+				padding: 2em;
+				text-align: center;
+				color: rgb(var(--gray));
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<div class="page-header">
+				<h1>{topic.name}</h1>
+				<p>{topic.description}</p>
+			</div>
+
+			<div class="topic-filters">
+				<a class="topic-pill" href="/blog">All</a>
+				{TOPICS.map((item) => (
+					<a
+						class:list={['topic-pill', { active: item.slug === topic.slug }]}
+						href={`/topics/${item.slug}/`}
+					>
+						{item.name}
+					</a>
+				))}
+			</div>
+
+			{posts.length === 0 ? (
+				<div class="empty">
+					<p>No posts published in <strong>{topic.name}</strong> yet. Check back soon!</p>
+				</div>
+			) : (
+				<ul class="post-list">
+					{posts.map((post) => (
+						<li class="post-card">
+							<div class="post-meta">
+								<FormattedDate date={post.data.pubDate} />
+							</div>
+							<h2>
+								<a href={`/blog/${post.id}/`}>{post.data.title}</a>
+							</h2>
+							<p>{post.data.description}</p>
+						</li>
+					))}
+				</ul>
+			)}
+		</main>
+		<Footer />
+	</body>
+</html>
