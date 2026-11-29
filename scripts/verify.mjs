@@ -118,6 +118,10 @@ for (let i = 0; i < steps.length; i++) {
 		if (server) {
 			await new Promise((resolve) => server.close(resolve));
 		}
+		if (step.e2e && fs.existsSync('debug.log')) {
+			fs.mkdirSync('test-results', { recursive: true });
+			fs.renameSync('debug.log', path.join('test-results', 'chromium-debug.log'));
+		}
 	}
 
 	const elapsedSec = ((Date.now() - start) / 1000).toFixed(2);
