@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import avatarProfile from '../assets/brand/avatar-profile.jpg';
+import { GITHUB_URL, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+---
+
+<aside class="author-bio" aria-label="About the author" data-pagefind-ignore>
+	<Image
+		src={avatarProfile}
+		alt={SITE_TITLE}
+		width={144}
+		height={144}
+		format="webp"
+		class="author-bio-avatar"
+	/>
+	<div class="author-bio-body">
+		<div class="author-bio-header">
+			<strong>{SITE_TITLE}</strong>
+			<span class="author-bio-role">Microsoft Platforms &amp; Architecture</span>
+		</div>
+		<p>{SITE_DESCRIPTION}</p>
+		<div class="author-bio-links">
+			<a href="/about">About</a>
+			<span>&middot;</span>
+			<a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub</a>
+			<span>&middot;</span>
+			<a href="/rss.xml">RSS</a>
+		</div>
+	</div>
+</aside>
+
+<style>
+	.author-bio {
+		display: flex;
+		align-items: center;
+		gap: 1.25rem;
+		margin-top: 2.5rem;
+		padding: 1.35rem 1.5rem;
+		border-radius: 14px;
+		border: 1px solid var(--border);
+		background: var(--bg);
+	}
+	.author-bio-avatar {
+		width: 72px;
+		height: 72px;
+		border-radius: 50%;
+		object-fit: cover;
+		flex-shrink: 0;
+		border: 2px solid var(--border-strong);
+		cursor: default !important;
+	}
+	.author-bio-avatar:hover {
+		box-shadow: none !important;
+	}
+	.author-bio-header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.5rem;
+		margin-bottom: 0.3rem;
+	}
+	.author-bio-header strong {
+		font-size: 1rem;
+		color: var(--text-strong);
+	}
+	.author-bio-role {
+		font-size: 0.82rem;
+		color: var(--accent);
+		font-weight: 700;
+	}
+	.author-bio-body p {
+		margin: 0 0 0.55rem;
+		font-size: 0.9rem;
+		color: var(--text-muted);
+		line-height: 1.55;
+	}
+	.author-bio-links {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-size: 0.84rem;
+		color: var(--text-muted);
+	}
+	.author-bio-links a {
+		font-weight: 700;
+		text-decoration: none;
+	}
+	@media (max-width: 600px) {
+		.author-bio {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+	}
+</style>

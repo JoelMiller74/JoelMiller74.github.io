@@ -4,7 +4,8 @@ import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
 import Header from '../../components/Header.astro';
-import { SITE_TITLE, TOPICS } from '../../consts';
+import TopicIcon from '../../components/TopicIcon.astro';
+import { SITE_TITLE, TOPICS, estimateReadingTime } from '../../consts';
 
 export function getStaticPaths() {
 	return TOPICS.map((topic) => ({
@@ -25,36 +26,80 @@ const posts = (
 	<head>
 		<BaseHead title={`${topic.name} — ${SITE_TITLE}`} description={topic.description} />
 		<style>
-			.page-header {
-				margin-bottom: 1.75em;
+			.topic-banner {
+				display: flex;
+				align-items: flex-start;
+				gap: 1.15rem;
+				background: var(--bg-elevated);
+				border: 1px solid var(--border);
+				border-radius: 14px;
+				padding: 1.75rem 1.85rem;
+				margin-bottom: 1.75rem;
+				box-shadow: var(--shadow-sm);
 			}
-			.page-header p {
-				color: rgb(var(--gray));
-				margin: 0.4em 0 0;
+			.topic-icon {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				width: 48px;
+				height: 48px;
+				border-radius: 12px;
+				flex-shrink: 0;
+			}
+			.topic-banner[data-tone='data'] .topic-icon {
+				background: var(--tone-data-bg);
+				color: var(--tone-data);
+			}
+			.topic-banner[data-tone='ai'] .topic-icon {
+				background: var(--tone-ai-bg);
+				color: var(--tone-ai);
+			}
+			.topic-banner[data-tone='devops'] .topic-icon {
+				background: var(--tone-devops-bg);
+				color: var(--tone-devops);
+			}
+			.topic-banner[data-tone='arch'] .topic-icon {
+				background: var(--tone-arch-bg);
+				color: var(--tone-arch);
+			}
+			.topic-banner h1 {
+				font-size: 1.9rem;
+				margin: 0 0 0.35rem;
+			}
+			.topic-banner p {
+				color: var(--text-muted);
+				margin: 0;
 			}
 			.topic-filters {
 				display: flex;
 				flex-wrap: wrap;
-				gap: 0.5em;
-				margin-bottom: 2em;
+				gap: 0.55rem;
+				margin-bottom: 2rem;
 			}
 			.topic-pill {
-				display: inline-block;
-				padding: 0.35em 0.85em;
+				display: inline-flex;
+				align-items: center;
+				padding: 0.4rem 0.9rem;
 				border-radius: 999px;
 				font-size: 0.85rem;
 				font-weight: 700;
 				text-decoration: none;
-				border: 1px solid rgb(var(--gray-light));
-				background: var(--surface);
-				color: rgb(var(--gray-dark));
+				border: 1px solid var(--border);
+				background: var(--bg-elevated);
+				color: var(--text);
 				transition: all 0.15s ease;
 			}
-			.topic-pill:hover,
+			.topic-pill:hover {
+				border-color: var(--accent);
+				color: var(--accent);
+			}
 			.topic-pill.active {
 				background: var(--accent);
 				border-color: var(--accent);
 				color: #ffffff;
+			}
+			:global(:root[data-theme='dark']) .topic-pill.active {
+				color: #0b1120;
 			}
 			.post-list {
 				list-style: none;
@@ -62,33 +107,38 @@ const posts = (
 				padding: 0;
 				display: flex;
 				flex-direction: column;
-				gap: 1.1rem;
+				gap: 1.15rem;
 			}
 			.post-card {
-				background: var(--surface);
-				border: 1px solid rgb(var(--gray-light));
-				border-radius: 10px;
-				padding: 1.35em 1.5em;
-				transition: border-color 0.15s ease, box-shadow 0.15s ease;
+				background: var(--bg-elevated);
+				border: 1px solid var(--border);
+				border-radius: 14px;
+				padding: 1.5rem 1.65rem;
+				box-shadow: var(--shadow-sm);
+				transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
 			}
 			.post-card:hover {
 				border-color: var(--accent);
-				box-shadow: var(--box-shadow);
+				box-shadow: var(--shadow-md);
+				transform: translateY(-2px);
 			}
 			.post-meta {
 				display: flex;
 				align-items: center;
-				gap: 0.75em;
-				font-size: 0.85rem;
-				color: rgb(var(--gray));
-				margin-bottom: 0.45em;
+				gap: 0.65rem;
+				font-size: 0.84rem;
+				color: var(--text-muted);
+				margin-bottom: 0.5rem;
+			}
+			.dot {
+				opacity: 0.5;
 			}
 			.post-card h2 {
-				font-size: 1.35em;
-				margin: 0 0 0.35em;
+				font-size: 1.35rem;
+				margin: 0 0 0.4rem;
 			}
 			.post-card h2 a {
-				color: rgb(var(--black));
+				color: var(--text-strong);
 				text-decoration: none;
 			}
 			.post-card h2 a:hover {
@@ -96,25 +146,33 @@ const posts = (
 			}
 			.post-card p {
 				margin: 0;
-				color: rgb(var(--gray));
-				font-size: 0.95em;
+				color: var(--text-muted);
+				font-size: 0.95rem;
 			}
 			.empty {
-				background: var(--surface);
-				border: 1px dashed rgb(var(--gray-light));
-				border-radius: 10px;
-				padding: 2em;
+				background: var(--bg-elevated);
+				border: 1px dashed var(--border-strong);
+				border-radius: 14px;
+				padding: 2.5rem 1.5rem;
 				text-align: center;
-				color: rgb(var(--gray));
+				color: var(--text-muted);
+			}
+			.empty p {
+				margin: 0;
 			}
 		</style>
 	</head>
 	<body>
 		<Header />
 		<main>
-			<div class="page-header">
-				<h1>{topic.name}</h1>
-				<p>{topic.description}</p>
+			<div class="topic-banner" data-tone={topic.tone}>
+				<span class="topic-icon">
+					<TopicIcon tone={topic.tone} size={24} />
+				</span>
+				<div>
+					<h1>{topic.name}</h1>
+					<p>{topic.description}</p>
+				</div>
 			</div>
 
 			<div class="topic-filters">
@@ -139,6 +197,8 @@ const posts = (
 						<li class="post-card">
 							<div class="post-meta">
 								<FormattedDate date={post.data.pubDate} />
+								<span class="dot">&middot;</span>
+								<span>{estimateReadingTime(post.body)}</span>
 							</div>
 							<h2>
 								<a href={`/blog/${post.id}/`}>{post.data.title}</a>

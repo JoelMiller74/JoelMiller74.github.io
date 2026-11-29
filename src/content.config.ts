@@ -18,6 +18,9 @@ const blog = defineCollection({
 				.enum(['Data Platforms', 'AI', 'DevOps', 'Architecture'])
 				.optional(),
 			tags: z.array(z.string()).default([]),
+			appliesTo: z.array(z.string()).default([]),
+			series: z.string().optional(),
+			seriesOrder: z.number().optional(),
 			draft: z.boolean().default(false),
 		}),
 });

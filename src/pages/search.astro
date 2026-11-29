@@ -1,0 +1,110 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE, TOPICS } from '../consts';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`Search — ${SITE_TITLE}`}
+			description="Search articles across Data Platforms, AI, DevOps, and Architecture."
+		/>
+		<link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+		<style>
+			.page-header {
+				margin-bottom: 1.75rem;
+			}
+			.page-header p {
+				color: var(--text-muted);
+				margin: 0.45rem 0 0;
+			}
+			.search-card {
+				background: var(--bg-elevated);
+				border: 1px solid var(--border);
+				border-radius: 14px;
+				padding: 1.75rem;
+				box-shadow: var(--shadow-md);
+			}
+			.quick-topics {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 0.5rem;
+				margin-top: 1.5rem;
+				font-size: 0.85rem;
+				color: var(--text-muted);
+			}
+			.dev-notice {
+				margin-top: 1rem;
+				padding: 1rem 1.2rem;
+				border-radius: 10px;
+				border: 1px dashed var(--border-strong);
+				background: var(--bg);
+				color: var(--text-muted);
+				font-size: 0.9rem;
+			}
+			/* Theme Pagefind UI variables to match light & dark mode */
+			:global(:root) {
+				--pagefind-ui-scale: 0.95;
+				--pagefind-ui-primary: var(--accent);
+				--pagefind-ui-text: var(--text);
+				--pagefind-ui-background: var(--bg);
+				--pagefind-ui-border: var(--border);
+				--pagefind-ui-tag: var(--bg-subtle);
+				--pagefind-ui-border-width: 1px;
+				--pagefind-ui-border-radius: 10px;
+				--pagefind-ui-font: var(--font-atkinson), system-ui, sans-serif;
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<div class="page-header">
+				<h1>Search</h1>
+				<p>Full-text search across all published posts, code snippets, and architecture guides.</p>
+			</div>
+
+			<div class="search-card">
+				<div id="search"></div>
+				<div id="search-fallback" class="dev-notice" hidden>
+					Search index is generated during <code>npm run build</code>. Run <code>npm run build</code> and{' '}
+					<code>npm run preview</code> to test full-text search locally.
+				</div>
+				<div class="quick-topics">
+					<span>Browse by topic:</span>
+					{TOPICS.map((topic) => (
+						<a class="badge" data-tone={topic.tone} href={`/topics/${topic.slug}/`}>
+							{topic.name}
+						</a>
+					))}
+				</div>
+			</div>
+		</main>
+		<Footer />
+
+		<script is:inline>
+			(() => {
+				const fallback = document.getElementById('search-fallback');
+				const script = document.createElement('script');
+				script.src = '/pagefind/pagefind-ui.js';
+				script.onload = () => {
+					if (window.PagefindUI) {
+						new window.PagefindUI({
+							element: '#search',
+							showSubResults: true,
+							showImages: false,
+						});
+					}
+				};
+				script.onerror = () => {
+					if (fallback) fallback.hidden = false;
+				};
+				document.body.appendChild(script);
+			})();
+		</script>
+	</body>
+</html>

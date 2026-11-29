@@ -1,80 +1,359 @@
 ---
 import { Image } from 'astro:assets';
+import type { MarkdownHeading } from 'astro';
 import type { CollectionEntry } from 'astro:content';
+import AuthorBio from '../components/AuthorBio.astro';
 import BaseHead from '../components/BaseHead.astro';
+import Comments from '../components/Comments.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
-import { getTopicSlug } from '../consts';
+import ImageLightbox from '../components/ImageLightbox.astro';
+import MermaidInit from '../components/MermaidInit.astro';
+import { GITHUB_REPO_URL, getTopicByName } from '../consts';
 
-type Props = CollectionEntry<'blog'>['data'];
+type Props = CollectionEntry<'blog'>['data'] & {
+	postId?: string;
+	filePath?: string;
+	headings?: MarkdownHeading[];
+	readingTime?: string;
+	seriesPosts?: { id: string; title: string; order?: number }[];
+	prevPost?: { id: string; title: string };
+	nextPost?: { id: string; title: string };
+};
 
-const { title, description, pubDate, updatedDate, heroImage, category, tags = [] } = Astro.props;
-const topicSlug = getTopicSlug(category);
+const {
+	title,
+	description,
+	pubDate,
+	updatedDate,
+	heroImage,
+	category,
+	tags = [],
+	appliesTo = [],
+	series,
+	postId,
+	filePath,
+	headings = [],
+	readingTime,
+	seriesPosts = [],
+	prevPost,
+	nextPost,
+} = Astro.props;
+
+const topic = getTopicByName(category);
+const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+const editUrl = filePath ? `${GITHUB_REPO_URL}/edit/main/${filePath.replace(/\\/g, '/')}` : undefined;
+const currentSeriesIndex = seriesPosts.findIndex((p) => p.id === postId);
+const hasSidebar = tocHeadings.length > 0 || Boolean(editUrl);
 ---
 
+<!doctype html>
 <html lang="en">
 	<head>
 		<BaseHead title={title} description={description} />
 		<style>
-			main {
-				width: 820px;
-				max-width: calc(100% - 2em);
-				margin: 0 auto;
+			.back-link {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.35rem;
+				font-size: 0.9rem;
+				font-weight: 700;
+				color: var(--text-muted);
+				text-decoration: none;
+				margin-bottom: 1.5rem;
+			}
+			.back-link:hover {
+				color: var(--accent);
+			}
+			.article-shell {
+				display: grid;
+				grid-template-columns: minmax(0, 1fr);
+				gap: 2rem;
+				align-items: start;
+			}
+			.article-shell.has-sidebar {
+				grid-template-columns: minmax(0, 1fr) 230px;
 			}
 			.hero-image {
-				width: 100%;
-				margin-bottom: 1.5em;
+				margin-bottom: 1.75rem;
 			}
 			.hero-image img {
 				display: block;
-				margin: 0 auto;
+				width: 100%;
 				border-radius: 12px;
-				box-shadow: var(--box-shadow);
+				border: 1px solid var(--border);
+				box-shadow: var(--shadow-md);
 			}
 			.prose {
-				background: var(--surface);
-				border: 1px solid rgb(var(--gray-light));
-				border-radius: 12px;
-				padding: 2.25em 2.5em;
-				box-shadow: var(--box-shadow);
+				background: var(--bg-elevated);
+				border: 1px solid var(--border);
+				border-radius: 14px;
+				padding: 2.5rem 2.75rem;
+				box-shadow: var(--shadow-md);
+				min-width: 0;
 			}
 			.post-header {
-				margin-bottom: 1.5em;
+				margin-bottom: 1.75rem;
 			}
 			.meta {
 				display: flex;
 				flex-wrap: wrap;
 				align-items: center;
-				gap: 0.75em;
-				margin-bottom: 0.85em;
-				color: rgb(var(--gray));
-				font-size: 0.9em;
+				gap: 0.7rem;
+				margin-bottom: 0.9rem;
+				color: var(--text-muted);
+				font-size: 0.88rem;
+			}
+			.dot {
+				opacity: 0.5;
 			}
 			.last-updated-on {
 				font-style: italic;
 			}
 			.post-header h1 {
-				margin: 0 0 0.4em 0;
-				font-size: 2.2em;
+				margin: 0 0 0.65rem;
+				font-size: clamp(1.85rem, 3.2vw, 2.35rem);
 			}
 			.description {
-				color: rgb(var(--gray));
-				font-size: 1.05em;
-				margin: 0 0 1em 0;
+				color: var(--text-muted);
+				font-size: 1.05rem;
+				line-height: 1.6;
+				margin: 0 0 1rem;
+			}
+			.applies-to {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 0.45rem;
+				padding: 0.6rem 0.9rem;
+				margin: 0.95rem 0;
+				border-radius: 10px;
+				background: var(--bg);
+				border: 1px solid var(--border);
+				font-size: 0.84rem;
+				color: var(--text-muted);
+			}
+			.applies-to-label {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.35rem;
+				font-weight: 700;
+				color: var(--text-strong);
+				margin-right: 0.15rem;
+			}
+			.applies-to-label svg {
+				color: var(--tone-devops);
+			}
+			.applies-pill {
+				padding: 0.12rem 0.55rem;
+				border-radius: 6px;
+				background: var(--bg-elevated);
+				border: 1px solid var(--border);
+				color: var(--text);
+				font-weight: 700;
+				font-size: 0.78rem;
 			}
 			.tags {
 				display: flex;
 				flex-wrap: wrap;
-				gap: 0.45em;
-				margin-top: 0.75em;
+				gap: 0.45rem;
+				margin-top: 0.85rem;
+			}
+			.series-box {
+				margin: 0 0 1.75rem;
+				padding: 1.15rem 1.35rem;
+				border-radius: 12px;
+				border: 1px solid var(--border-strong);
+				background: var(--bg);
+			}
+			.series-header {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: baseline;
+				justify-content: space-between;
+				gap: 0.5rem;
+				margin-bottom: 0.75rem;
+			}
+			.series-eyebrow {
+				font-size: 0.74rem;
+				text-transform: uppercase;
+				letter-spacing: 0.08em;
+				font-weight: 700;
+				color: var(--accent);
+			}
+			.series-title {
+				font-size: 1rem;
+				font-weight: 700;
+				color: var(--text-strong);
+				margin: 0.1rem 0 0;
+			}
+			.series-progress {
+				font-size: 0.8rem;
+				font-weight: 700;
+				color: var(--text-muted);
+			}
+			.series-list {
+				list-style: none;
+				padding: 0;
+				margin: 0;
+				display: flex;
+				flex-direction: column;
+				gap: 0.35rem;
+			}
+			.series-list li {
+				margin: 0;
+				font-size: 0.9rem;
+			}
+			.series-list a,
+			.series-current {
+				display: flex;
+				align-items: baseline;
+				gap: 0.55rem;
+				padding: 0.35rem 0.6rem;
+				border-radius: 8px;
+				text-decoration: none;
+			}
+			.series-list a {
+				color: var(--text);
+			}
+			.series-list a:hover {
+				background: var(--bg-subtle);
+				color: var(--accent);
+			}
+			.series-current {
+				background: var(--accent-soft);
+				color: var(--accent);
+				font-weight: 700;
+			}
+			.series-num {
+				font-size: 0.78rem;
+				font-weight: 700;
+				opacity: 0.75;
+				min-width: 1.25rem;
+			}
+			.pager {
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: 1rem;
+				margin-top: 2.5rem;
+				padding-top: 1.75rem;
+				border-top: 1px solid var(--border);
+			}
+			.pager-card {
+				display: flex;
+				flex-direction: column;
+				gap: 0.25rem;
+				padding: 1rem 1.15rem;
+				border-radius: 12px;
+				border: 1px solid var(--border);
+				background: var(--bg);
+				text-decoration: none;
+				transition: border-color 0.15s ease, transform 0.15s ease;
+			}
+			.pager-card:hover {
+				border-color: var(--accent);
+				transform: translateY(-2px);
+			}
+			.pager-card.next {
+				text-align: right;
+				grid-column: 2;
+			}
+			.pager-label {
+				font-size: 0.76rem;
+				text-transform: uppercase;
+				letter-spacing: 0.06em;
+				font-weight: 700;
+				color: var(--text-muted);
+			}
+			.pager-title {
+				font-size: 0.94rem;
+				font-weight: 700;
+				color: var(--text-strong);
+				line-height: 1.35;
+			}
+			.pager-card:hover .pager-title {
+				color: var(--accent);
+			}
+			.sidebar {
+				position: sticky;
+				top: 5.5rem;
+				display: flex;
+				flex-direction: column;
+				gap: 1rem;
+			}
+			.toc {
+				background: var(--bg-elevated);
+				border: 1px solid var(--border);
+				border-radius: 12px;
+				padding: 1.1rem 1.2rem;
+				font-size: 0.84rem;
+			}
+			.toc-title {
+				font-size: 0.74rem;
+				text-transform: uppercase;
+				letter-spacing: 0.08em;
+				color: var(--text-muted);
+				font-weight: 700;
+				margin: 0 0 0.75rem;
+			}
+			.toc ul {
+				list-style: none;
+				padding: 0;
+				margin: 0;
+			}
+			.toc li {
+				margin-bottom: 0.45rem;
+				line-height: 1.4;
+			}
+			.toc li.depth-3 {
+				padding-left: 0.85rem;
+				font-size: 0.8rem;
+			}
+			.toc a {
+				color: var(--text-muted);
+				text-decoration: none;
+			}
+			.toc a:hover {
+				color: var(--accent);
+			}
+			.edit-link {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.45rem;
+				padding: 0.65rem 0.95rem;
+				border-radius: 10px;
+				border: 1px solid var(--border);
+				background: var(--bg-elevated);
+				color: var(--text-muted);
+				font-size: 0.82rem;
+				font-weight: 700;
+				text-decoration: none;
+				transition: border-color 0.15s ease, color 0.15s ease;
+			}
+			.edit-link:hover {
+				border-color: var(--accent);
+				color: var(--accent);
+			}
+			@media (max-width: 920px) {
+				.article-shell.has-sidebar {
+					grid-template-columns: minmax(0, 1fr);
+				}
+				.sidebar {
+					position: static;
+					order: -1;
+				}
 			}
 			@media (max-width: 720px) {
 				.prose {
-					padding: 1.5em 1.25em;
+					padding: 1.5rem 1.25rem;
 				}
-				.post-header h1 {
-					font-size: 1.75em;
+				.pager {
+					grid-template-columns: 1fr;
+				}
+				.pager-card.next {
+					grid-column: 1;
+					text-align: left;
 				}
 			}
 		</style>
@@ -83,27 +362,62 @@ const topicSlug = getTopicSlug(category);
 	<body>
 		<Header />
 		<main>
-			<article>
-				{heroImage && (
-					<div class="hero-image">
-						<Image width={1020} height={510} src={heroImage} alt="" />
-					</div>
-				)}
-				<div class="prose">
+			<a class="back-link" href="/blog">&larr; Back to all posts</a>
+
+			{heroImage && (
+				<div class="hero-image">
+					<Image width={1020} height={510} src={heroImage} alt="" />
+				</div>
+			)}
+
+			<div class:list={['article-shell', { 'has-sidebar': hasSidebar }]}>
+				<article class="prose" data-pagefind-body>
 					<div class="post-header">
 						<div class="meta">
-							{category && topicSlug && (
-								<a class="badge" href={`/topics/${topicSlug}/`}>{category}</a>
+							{topic && (
+								<a
+									class="badge"
+									data-tone={topic.tone}
+									data-pagefind-filter="category"
+									href={`/topics/${topic.slug}/`}
+								>
+									{topic.name}
+								</a>
 							)}
 							<FormattedDate date={pubDate} />
+							{readingTime && (
+								<>
+									<span class="dot">&middot;</span>
+									<span>{readingTime}</span>
+								</>
+							)}
 							{updatedDate && (
-								<span class="last-updated-on">
-									(Updated <FormattedDate date={updatedDate} />)
-								</span>
+								<>
+									<span class="dot">&middot;</span>
+									<span class="last-updated-on">
+										Updated <FormattedDate date={updatedDate} />
+									</span>
+								</>
 							)}
 						</div>
-						<h1>{title}</h1>
+						<h1 data-pagefind-meta="title">{title}</h1>
 						{description && <p class="description">{description}</p>}
+
+						{appliesTo.length > 0 && (
+							<div class="applies-to">
+								<span class="applies-to-label">
+									<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+										<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+										<polyline points="22 4 12 14.01 9 11.01"></polyline>
+									</svg>
+									Applies to:
+								</span>
+								{appliesTo.map((item) => (
+									<span class="applies-pill">{item}</span>
+								))}
+							</div>
+						)}
+
 						{tags.length > 0 && (
 							<div class="tags">
 								{tags.map((tag) => (
@@ -113,10 +427,96 @@ const topicSlug = getTopicSlug(category);
 						)}
 						<hr />
 					</div>
+
+					{series && seriesPosts.length > 0 && (
+						<nav class="series-box" aria-label={`Series: ${series}`} data-pagefind-ignore>
+							<div class="series-header">
+								<div>
+									<div class="series-eyebrow">Guided Series</div>
+									<div class="series-title">{series}</div>
+								</div>
+								{currentSeriesIndex >= 0 && (
+									<span class="series-progress">
+										Part {currentSeriesIndex + 1} of {seriesPosts.length}
+									</span>
+								)}
+							</div>
+							<ol class="series-list">
+								{seriesPosts.map((item, idx) => (
+									<li>
+										{item.id === postId ? (
+											<span class="series-current" aria-current="page">
+												<span class="series-num">{idx + 1}.</span>
+												<span>{item.title}</span>
+											</span>
+										) : (
+											<a href={`/blog/${item.id}/`}>
+												<span class="series-num">{idx + 1}.</span>
+												<span>{item.title}</span>
+											</a>
+										)}
+									</li>
+								))}
+							</ol>
+						</nav>
+					)}
+
 					<slot />
-				</div>
-			</article>
+
+					<AuthorBio />
+
+					{(prevPost || nextPost) && (
+						<nav class="pager" aria-label="Post navigation" data-pagefind-ignore>
+							{prevPost && (
+								<a class="pager-card prev" href={`/blog/${prevPost.id}/`}>
+									<span class="pager-label">&larr; Previous</span>
+									<span class="pager-title">{prevPost.title}</span>
+								</a>
+							)}
+							{nextPost && (
+								<a class="pager-card next" href={`/blog/${nextPost.id}/`}>
+									<span class="pager-label">Next &rarr;</span>
+									<span class="pager-title">{nextPost.title}</span>
+								</a>
+							)}
+						</nav>
+					)}
+
+					<div data-pagefind-ignore>
+						<Comments />
+					</div>
+				</article>
+
+				{hasSidebar && (
+					<aside class="sidebar" data-pagefind-ignore>
+						{tocHeadings.length > 0 && (
+							<nav class="toc" aria-label="Table of contents">
+								<p class="toc-title">On this page</p>
+								<ul>
+									{tocHeadings.map((h) => (
+										<li class={`depth-${h.depth}`}>
+											<a href={`#${h.slug}`}>{h.text}</a>
+										</li>
+									))}
+								</ul>
+							</nav>
+						)}
+
+						{editUrl && (
+							<a class="edit-link" href={editUrl} target="_blank" rel="noopener noreferrer">
+								<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+									<path d="M12 20h9"></path>
+									<path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+								</svg>
+								Edit this page on GitHub
+							</a>
+						)}
+					</aside>
+				)}
+			</div>
 		</main>
 		<Footer />
+		<MermaidInit />
+		<ImageLightbox />
 	</body>
 </html>

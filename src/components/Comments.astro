@@ -1,0 +1,90 @@
+---
+import { GISCUS } from '../consts';
+
+const isConfigured = Boolean(GISCUS.repoId && GISCUS.categoryId);
+---
+
+<section class="comments" aria-label="Comments">
+	<h2>Discussion</h2>
+	{isConfigured ? (
+		<div
+			id="giscus-container"
+			data-repo={GISCUS.repo}
+			data-repo-id={GISCUS.repoId}
+			data-category={GISCUS.category}
+			data-category-id={GISCUS.categoryId}
+		/>
+	) : (
+		<div class="comments-setup">
+			<p>
+				<strong>Comments powered by Giscus</strong> — Enable GitHub Discussions on{' '}
+				<code>{GISCUS.repo}</code>, generate your IDs at{' '}
+				<a href="https://giscus.app" target="_blank" rel="noopener noreferrer">giscus.app</a>, and
+				paste <code>repoId</code> and <code>categoryId</code> into <code>src/consts.ts</code> to
+				activate comments here.
+			</p>
+		</div>
+	)}
+</section>
+
+{isConfigured && (
+	<script is:inline>
+		(() => {
+			const container = document.getElementById('giscus-container');
+			if (!container) return;
+
+			const getGiscusTheme = () =>
+				document.documentElement.dataset.theme === 'dark' ? 'dark_dimmed' : 'light';
+
+			const script = document.createElement('script');
+			script.src = 'https://giscus.app/client.js';
+			script.async = true;
+			script.crossOrigin = 'anonymous';
+			script.setAttribute('data-repo', container.dataset.repo || '');
+			script.setAttribute('data-repo-id', container.dataset.repoId || '');
+			script.setAttribute('data-category', container.dataset.category || 'Announcements');
+			script.setAttribute('data-category-id', container.dataset.categoryId || '');
+			script.setAttribute('data-mapping', 'pathname');
+			script.setAttribute('data-strict', '0');
+			script.setAttribute('data-reactions-enabled', '1');
+			script.setAttribute('data-emit-metadata', '0');
+			script.setAttribute('data-input-position', 'top');
+			script.setAttribute('data-theme', getGiscusTheme());
+			script.setAttribute('data-lang', 'en');
+			script.setAttribute('data-loading', 'lazy');
+			container.appendChild(script);
+
+			window.addEventListener('theme-change', () => {
+				const iframe = document.querySelector('iframe.giscus-frame');
+				if (!iframe || !iframe.contentWindow) return;
+				iframe.contentWindow.postMessage(
+					{ giscus: { setConfig: { theme: getGiscusTheme() } } },
+					'https://giscus.app',
+				);
+			});
+		})();
+	</script>
+)}
+
+<style>
+	.comments {
+		margin-top: 2.5rem;
+		padding-top: 2rem;
+		border-top: 1px solid var(--border);
+	}
+	.comments h2 {
+		font-size: 1.35rem;
+		margin-bottom: 1.15rem;
+	}
+	.comments-setup {
+		padding: 1.15rem 1.35rem;
+		border-radius: 10px;
+		border: 1px dashed var(--border-strong);
+		background: var(--bg);
+		color: var(--text-muted);
+		font-size: 0.9rem;
+	}
+	.comments-setup p {
+		margin: 0;
+	}
+</style>

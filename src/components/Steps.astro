@@ -1,0 +1,56 @@
+<div class="learn-steps">
+	<slot />
+</div>
+
+<style>
+	.learn-steps :global(> ol) {
+		list-style: none;
+		counter-reset: learn-step;
+		padding-left: 0;
+		margin: 1.65rem 0;
+		position: relative;
+	}
+	.learn-steps :global(> ol > li) {
+		counter-increment: learn-step;
+		position: relative;
+		padding-left: 2.85rem;
+		padding-bottom: 1.5rem;
+		margin-bottom: 0;
+	}
+	.learn-steps :global(> ol > li:last-child) {
+		padding-bottom: 0;
+	}
+	.learn-steps :global(> ol > li::before) {
+		content: counter(learn-step);
+		position: absolute;
+		left: 0;
+		top: 0.05rem;
+		width: 1.95rem;
+		height: 1.95rem;
+		border-radius: 50%;
+		background: var(--accent-soft);
+		border: 1.5px solid var(--accent);
+		color: var(--accent);
+		font-weight: 700;
+		font-size: 0.88rem;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		z-index: 1;
+	}
+	.learn-steps :global(> ol > li:not(:last-child)::after) {
+		content: '';
+		position: absolute;
+		left: 0.94rem;
+		top: 2.2rem;
+		bottom: 0.2rem;
+		width: 2px;
+		background: var(--border-strong);
+	}
+	.learn-steps :global(> ol > li > p:first-child) {
+		margin-top: 0;
+	}
+	.learn-steps :global(> ol > li > *:last-child) {
+		margin-bottom: 0;
+	}
+</style>

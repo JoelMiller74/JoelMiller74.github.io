@@ -1,0 +1,106 @@
+---
+title: 'Welcome to the Blog: Microsoft Platforms, Data, AI, DevOps & Architecture'
+description: 'Kickoff post introducing this technical blog, Microsoft Learn–style components (tabs, steps, callouts, diagrams, lightbox), and how to publish with Astro and GitHub Pages.'
+pubDate: '2026-11-27'
+category: 'Architecture'
+tags: ['azure', 'microsoft-platforms', 'astro', 'github-pages']
+appliesTo: ['Microsoft Azure', 'Microsoft Fabric', 'GitHub Pages']
+heroImage: '../../assets/blog-placeholder-3.jpg'
+---
+
+import Steps from '../../components/Steps.astro';
+import TabItem from '../../components/TabItem.astro';
+import Tabs from '../../components/Tabs.astro';
+
+Welcome to **JoelMiller74.github.io** — a technical blog focused on practical guidance across **Microsoft Platforms**, with deep dives into:
+
+- **Data Platforms** — Microsoft Fabric, Azure SQL, Cosmos DB, Lakehouse patterns, and data governance
+- **AI** — Azure AI Foundry, RAG architectures, agentic workflows, and production AI engineering
+- **DevOps** — GitHub Actions, Azure DevOps, Bicep/Terraform IaC, and platform engineering
+- **Architecture** — Azure Well-Architected Framework, Landing Zones, security, and resiliency
+
+## Publishing Architecture
+
+Every push to `main` builds the static Astro site, indexes all posts with Pagefind, and publishes to GitHub Pages:
+
+```mermaid
+flowchart LR
+  A["Markdown / MDX Post"] --> B["Git Push to main"]
+  B --> C["GitHub Actions"]
+  C --> D["Astro Build + Expressive Code"]
+  D --> E["Pagefind Search Index"]
+  E --> F["GitHub Pages (JoelMiller74.github.io)"]
+```
+
+## Multi-Tool Examples with Tabs
+
+Use `<Tabs syncKey="tool">` in `.mdx` posts to present Azure CLI, PowerShell, and Bicep instructions side by side:
+
+<Tabs syncKey="tool">
+	<TabItem label="Azure CLI">
+		```bash
+		az group create --name rg-platform-prod --location eastus2
+		```
+	</TabItem>
+	<TabItem label="PowerShell">
+		```powershell
+		New-AzResourceGroup -Name 'rg-platform-prod' -Location 'eastus2'
+		```
+	</TabItem>
+	<TabItem label="Bicep">
+		```bicep title="main.bicep"
+		targetScope = 'subscription'
+
+		resource rg 'Microsoft.Resources/resourceGroups@2024-03-01' = {
+		  name: 'rg-platform-prod'
+		  location: 'eastus2'
+		}
+		```
+	</TabItem>
+</Tabs>
+
+## Step-by-Step Publishing Workflow
+
+<Steps>
+1. **Create a new post** inside `src/content/blog/` using `.md` (standard Markdown) or `.mdx` (when using `<Tabs>` or `<Steps>`).
+
+2. **Preview locally** while editing:
+
+   ```powershell
+   npm run dev
+   ```
+
+3. **Verify the production build and Pagefind search index**:
+
+   ```powershell
+   npm run build
+   npm run preview
+   ```
+
+4. **Commit and push to `main`** to trigger the automated GitHub Pages deployment.
+</Steps>
+
+> [!TIP] Draft Mode
+> Setting `draft: true` keeps a post out of production builds, topic pages, search results, and the RSS feed until it is ready to publish.
+
+## Adding Zoomable Images
+
+Place images in `src/assets/` and reference them with a relative path so Astro optimizes them to WebP. Click any image in a post to zoom full-screen:
+
+![Example technical post visual — click to zoom](../../assets/blog-placeholder-2.jpg)
+
+## Collapsible Troubleshooting Blocks
+
+<details>
+<summary>How do I group multi-part tutorials into a Guided Series?</summary>
+
+Add `series` and `seriesOrder` to the frontmatter of each post in the series:
+
+```yaml
+series: 'Azure Landing Zones Deep Dive'
+seriesOrder: 1
+```
+
+Posts sharing the same `series` name automatically render a chapter list at the top and Previous/Next navigation cards at the bottom.
+
+</details>

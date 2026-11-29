@@ -1,20 +1,77 @@
 ---
 import { type CollectionEntry, getCollection, render } from 'astro:content';
+import { estimateReadingTime } from '../../consts';
 import BlogPost from '../../layouts/BlogPost.astro';
 
 export async function getStaticPaths() {
-	const posts = await getCollection('blog', ({ data }) => !data.draft);
-	return posts.map((post) => ({
-		params: { slug: post.id },
-		props: post,
-	}));
-}
-type Props = CollectionEntry<'blog'>;
+	const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+		(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+	);
 
-const post = Astro.props;
-const { Content } = await render(post);
+	return posts.map((post, index) => {
+		let seriesPosts: { id: string; title: string; order?: number }[] = [];
+		let prevPost: { id: string; title: string } | undefined;
+		let nextPost: { id: string; title: string } | undefined;
+
+		if (post.data.series) {
+			const inSeries = posts
+				.filter((p) => p.data.series === post.data.series)
+				.sort((a, b) => {
+					const orderDiff = (a.data.seriesOrder ?? 999) - (b.data.seriesOrder ?? 999);
+					return orderDiff !== 0
+						? orderDiff
+						: a.data.pubDate.valueOf() - b.data.pubDate.valueOf();
+				});
+
+			seriesPosts = inSeries.map((p) => ({
+				id: p.id,
+				title: p.data.title,
+				order: p.data.seriesOrder,
+			}));
+
+			const sIdx = inSeries.findIndex((p) => p.id === post.id);
+			if (sIdx > 0) prevPost = { id: inSeries[sIdx - 1].id, title: inSeries[sIdx - 1].data.title };
+			if (sIdx < inSeries.length - 1) {
+				nextPost = { id: inSeries[sIdx + 1].id, title: inSeries[sIdx + 1].data.title };
+			}
+		} else {
+			// Fallback to chronological previous/next blog posts
+			if (index < posts.length - 1) {
+				prevPost = { id: posts[index + 1].id, title: posts[index + 1].data.title };
+			}
+			if (index > 0) {
+				nextPost = { id: posts[index - 1].id, title: posts[index - 1].data.title };
+			}
+		}
+
+		return {
+			params: { slug: post.id },
+			props: { post, seriesPosts, prevPost, nextPost },
+		};
+	});
+}
+
+interface Props {
+	post: CollectionEntry<'blog'>;
+	seriesPosts: { id: string; title: string; order?: number }[];
+	prevPost?: { id: string; title: string };
+	nextPost?: { id: string; title: string };
+}
+
+const { post, seriesPosts, prevPost, nextPost } = Astro.props;
+const { Content, headings } = await render(post);
+const readingTime = estimateReadingTime(post.body);
 ---
 
-<BlogPost {...post.data}>
+<BlogPost
+	{...post.data}
+	postId={post.id}
+	filePath={post.filePath}
+	headings={headings}
+	readingTime={readingTime}
+	seriesPosts={seriesPosts}
+	prevPost={prevPost}
+	nextPost={nextPost}
+>
 	<Content />
 </BlogPost>

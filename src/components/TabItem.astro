@@ -1,0 +1,20 @@
+---
+interface Props {
+	label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<div class="learn-tab-panel" role="tabpanel" data-label={label}>
+	<slot />
+</div>
+
+<style>
+	.learn-tab-panel > :global(*:first-child) {
+		margin-top: 0;
+	}
+	.learn-tab-panel > :global(*:last-child) {
+		margin-bottom: 0;
+	}
+</style>

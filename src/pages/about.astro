@@ -1,7 +1,10 @@
 ---
+import { Image } from 'astro:assets';
+import avatarProfile from '../assets/brand/avatar-profile.jpg';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import TopicIcon from '../components/TopicIcon.astro';
 import { GITHUB_URL, SITE_DESCRIPTION, SITE_TITLE, TOPICS } from '../consts';
 ---
 
@@ -11,28 +14,112 @@ import { GITHUB_URL, SITE_DESCRIPTION, SITE_TITLE, TOPICS } from '../consts';
 		<BaseHead title={`About — ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
 		<style>
 			.card {
-				background: var(--surface);
-				border: 1px solid rgb(var(--gray-light));
-				border-radius: 12px;
-				padding: 2.25em 2.5em;
-				box-shadow: var(--box-shadow);
+				background: var(--bg-elevated);
+				border: 1px solid var(--border);
+				border-radius: 16px;
+				padding: 2.5rem 2.75rem;
+				box-shadow: var(--shadow-md);
 			}
-			.card h1 {
-				margin-bottom: 0.5em;
+			.profile-header {
+				display: flex;
+				align-items: center;
+				gap: 1.5rem;
+				margin-bottom: 1.5rem;
+			}
+			.profile-avatar {
+				width: 96px;
+				height: 96px;
+				border-radius: 50%;
+				object-fit: cover;
+				flex-shrink: 0;
+				border: 3px solid var(--accent-soft);
+				box-shadow: var(--shadow-md);
+			}
+			.profile-header h1 {
+				margin-bottom: 0.35rem;
+			}
+			.lead {
+				font-size: 1.05rem;
+				color: var(--text-muted);
+				max-width: 65ch;
+				margin: 0;
 			}
 			.card h2 {
-				font-size: 1.4em;
-				margin-top: 1.75em;
+				font-size: 1.35rem;
+				margin: 2.25rem 0 1rem;
 			}
-			ul {
-				padding-left: 1.25em;
+			.pillars {
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: 1rem;
+				margin-top: 1rem;
 			}
-			li {
-				margin-bottom: 0.6em;
+			.pillar {
+				display: flex;
+				gap: 0.9rem;
+				padding: 1.15rem 1.25rem;
+				border-radius: 12px;
+				border: 1px solid var(--border);
+				background: var(--bg);
+				text-decoration: none;
+				transition: border-color 0.15s ease, transform 0.15s ease;
+			}
+			.pillar:hover {
+				border-color: var(--accent);
+				transform: translateY(-2px);
+			}
+			.pillar-icon {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				width: 38px;
+				height: 38px;
+				border-radius: 9px;
+				flex-shrink: 0;
+			}
+			.pillar[data-tone='data'] .pillar-icon {
+				background: var(--tone-data-bg);
+				color: var(--tone-data);
+			}
+			.pillar[data-tone='ai'] .pillar-icon {
+				background: var(--tone-ai-bg);
+				color: var(--tone-ai);
+			}
+			.pillar[data-tone='devops'] .pillar-icon {
+				background: var(--tone-devops-bg);
+				color: var(--tone-devops);
+			}
+			.pillar[data-tone='arch'] .pillar-icon {
+				background: var(--tone-arch-bg);
+				color: var(--tone-arch);
+			}
+			.pillar strong {
+				display: block;
+				margin-bottom: 0.25rem;
+				color: var(--text-strong);
+			}
+			.pillar p {
+				margin: 0;
+				font-size: 0.88rem;
+				color: var(--text-muted);
+				line-height: 1.5;
+			}
+			.connect-actions {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.75rem;
+				margin-top: 1rem;
 			}
 			@media (max-width: 720px) {
 				.card {
-					padding: 1.5em 1.25em;
+					padding: 1.6rem 1.25rem;
+				}
+				.profile-header {
+					flex-direction: column;
+					align-items: flex-start;
+				}
+				.pillars {
+					grid-template-columns: 1fr;
 				}
 			}
 		</style>
@@ -41,30 +128,50 @@ import { GITHUB_URL, SITE_DESCRIPTION, SITE_TITLE, TOPICS } from '../consts';
 		<Header />
 		<main>
 			<div class="card">
-				<h1>About</h1>
-				<p>
-					Welcome! This blog shares practical engineering guidance, architecture patterns, and
-					lessons learned working across Microsoft Platforms.
-				</p>
+				<div class="profile-header">
+					<Image
+						src={avatarProfile}
+						alt={SITE_TITLE}
+						width={192}
+						height={192}
+						format="webp"
+						class="profile-avatar"
+					/>
+					<div>
+						<h1>About {SITE_TITLE}</h1>
+						<p class="lead">
+							Welcome! This blog shares practical engineering guidance, reference architectures, and
+							lessons learned working across Microsoft Platforms.
+						</p>
+					</div>
+				</div>
 
 				<h2>Core Focus Areas</h2>
-				<ul>
+				<div class="pillars">
 					{TOPICS.map((topic) => (
-						<li>
-							<strong>
-								<a href={`/topics/${topic.slug}/`}>{topic.name}</a>:
-							</strong>{' '}
-							{topic.description}
-						</li>
+						<a class="pillar" data-tone={topic.tone} href={`/topics/${topic.slug}/`}>
+							<span class="pillar-icon">
+								<TopicIcon tone={topic.tone} size={20} />
+							</span>
+							<div>
+								<strong>{topic.name}</strong>
+								<p>{topic.description}</p>
+							</div>
+						</a>
 					))}
-				</ul>
+				</div>
 
 				<h2>Connect</h2>
 				<p>
-					You can find code samples, templates, and projects on{' '}
-					<a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub</a>, or subscribe
-					via <a href="/rss.xml">RSS</a> to get new posts as they are published.
+					Explore code samples, Bicep/Terraform templates, and projects on GitHub, or subscribe via
+					RSS to follow new posts as they are published.
 				</p>
+				<div class="connect-actions">
+					<a class="btn-primary" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+						GitHub Profile
+					</a>
+					<a class="btn-secondary" href="/rss.xml">Subscribe via RSS</a>
+				</div>
 			</div>
 		</main>
 		<Footer />

@@ -1,0 +1,160 @@
+---
+interface Props {
+	syncKey?: string;
+}
+
+const { syncKey } = Astro.props;
+---
+
+<div class="learn-tabs" data-sync-key={syncKey || ''}>
+	<div class="learn-tabs-list" role="tablist"></div>
+	<div class="learn-tabs-panels">
+		<slot />
+	</div>
+</div>
+
+<script>
+	function initTabs() {
+		const tabGroups = document.querySelectorAll<HTMLElement>('.learn-tabs');
+		tabGroups.forEach((group, groupIndex) => {
+			if (group.dataset.initialized === 'true') return;
+			group.dataset.initialized = 'true';
+
+			const list = group.querySelector<HTMLElement>('.learn-tabs-list');
+			const panels = Array.from(
+				group.querySelectorAll<HTMLElement>(':scope > .learn-tabs-panels > .learn-tab-panel'),
+			);
+			if (!list || panels.length === 0) return;
+
+			const syncKey = group.dataset.syncKey || '';
+			const buttons: HTMLButtonElement[] = [];
+
+			const activate = (label: string, broadcast = true) => {
+				let matched = false;
+				panels.forEach((panel, idx) => {
+					const isMatch = panel.dataset.label === label;
+					if (isMatch) matched = true;
+					panel.hidden = !isMatch;
+					buttons[idx]?.setAttribute('aria-selected', String(isMatch));
+					buttons[idx]?.classList.toggle('active', isMatch);
+					buttons[idx]?.setAttribute('tabindex', isMatch ? '0' : '-1');
+				});
+
+				if (!matched && panels[0]) {
+					panels[0].hidden = false;
+					buttons[0]?.setAttribute('aria-selected', 'true');
+					buttons[0]?.classList.add('active');
+					buttons[0]?.setAttribute('tabindex', '0');
+				}
+
+				if (broadcast && syncKey) {
+					try {
+						localStorage.setItem(`learn-tabs:${syncKey}`, label);
+					} catch {}
+					window.dispatchEvent(
+						new CustomEvent('learn-tab-sync', { detail: { syncKey, label } }),
+					);
+				}
+			};
+
+			panels.forEach((panel, idx) => {
+				const label = panel.dataset.label || `Tab ${idx + 1}`;
+				const tabId = `tab-${groupIndex}-${idx}`;
+				const panelId = `panel-${groupIndex}-${idx}`;
+
+				panel.id = panelId;
+				panel.setAttribute('aria-labelledby', tabId);
+
+				const btn = document.createElement('button');
+				btn.type = 'button';
+				btn.id = tabId;
+				btn.className = 'learn-tab-btn';
+				btn.role = 'tab';
+				btn.textContent = label;
+				btn.setAttribute('aria-controls', panelId);
+				btn.addEventListener('click', () => activate(label, true));
+				btn.addEventListener('keydown', (e) => {
+					if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+						e.preventDefault();
+						const dir = e.key === 'ArrowRight' ? 1 : -1;
+						const nextIdx = (idx + dir + buttons.length) % buttons.length;
+						const nextLabel = panels[nextIdx]?.dataset.label;
+						if (nextLabel) {
+							activate(nextLabel, true);
+							buttons[nextIdx]?.focus();
+						}
+					}
+				});
+
+				list.appendChild(btn);
+				buttons.push(btn);
+			});
+
+			let initialLabel = panels[0].dataset.label || '';
+			if (syncKey) {
+				try {
+					const saved = localStorage.getItem(`learn-tabs:${syncKey}`);
+					if (saved && panels.some((p) => p.dataset.label === saved)) {
+						initialLabel = saved;
+					}
+				} catch {}
+			}
+			activate(initialLabel, false);
+
+			if (syncKey) {
+				window.addEventListener('learn-tab-sync', (e: Event) => {
+					const detail = (e as CustomEvent<{ syncKey: string; label: string }>).detail;
+					if (detail.syncKey === syncKey && panels.some((p) => p.dataset.label === detail.label)) {
+						activate(detail.label, false);
+					}
+				});
+			}
+		});
+	}
+
+	initTabs();
+</script>
+
+<style>
+	.learn-tabs {
+		margin: 1.65rem 0;
+		border: 1px solid var(--border);
+		border-radius: 12px;
+		background: var(--bg);
+		overflow: hidden;
+	}
+	.learn-tabs-list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem;
+		padding: 0.45rem 0.65rem 0;
+		background: var(--bg-subtle);
+		border-bottom: 1px solid var(--border);
+	}
+	.learn-tabs-list :global(.learn-tab-btn) {
+		appearance: none;
+		border: none;
+		border-bottom: 3px solid transparent;
+		background: transparent;
+		color: var(--text-muted);
+		font-family: var(--font-atkinson);
+		font-size: 0.88rem;
+		font-weight: 700;
+		padding: 0.55rem 0.9rem;
+		cursor: pointer;
+		border-radius: 6px 6px 0 0;
+		transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+	}
+	.learn-tabs-list :global(.learn-tab-btn:hover) {
+		color: var(--text-strong);
+		background: var(--bg-elevated);
+	}
+	.learn-tabs-list :global(.learn-tab-btn.active) {
+		color: var(--accent);
+		border-bottom-color: var(--accent);
+		background: var(--bg);
+	}
+	.learn-tabs-panels {
+		padding: 1.15rem 1.3rem;
+	}
+</style>
