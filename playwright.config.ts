@@ -16,10 +16,12 @@ export default defineConfig({
 			use: { ...devices['Desktop Chrome'] },
 		},
 	],
-	webServer: {
-		command: 'npm run preview -- --port 4322',
-		url: 'http://localhost:4322',
-		reuseExistingServer: false,
-		timeout: 30_000,
-	},
+	webServer: process.env.PLAYWRIGHT_EXTERNAL_SERVER
+		? undefined
+		: {
+				command: 'node ./node_modules/astro/bin/astro.mjs preview --port 4322',
+				url: 'http://localhost:4322',
+				reuseExistingServer: false,
+				timeout: 30_000,
+			},
 });

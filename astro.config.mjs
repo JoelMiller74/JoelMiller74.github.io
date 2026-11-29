@@ -1,6 +1,6 @@
 // @ts-check
 
-import { rehypeHeadingIds } from '@astrojs/markdown-remark';
+import { rehypeHeadingIds, unified } from '@astrojs/markdown-remark';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
@@ -26,24 +26,26 @@ export default defineConfig({
 		sitemap(),
 	],
 	markdown: {
-		remarkPlugins: [remarkMermaid, remarkCallouts],
-		rehypePlugins: [
-			rehypeHeadingIds,
-			[
-				rehypeAutolinkHeadings,
-				{
-					behavior: 'append',
-					properties: {
-						className: ['heading-anchor'],
-						ariaLabel: 'Link to this section',
+		processor: unified({
+			remarkPlugins: [remarkMermaid, remarkCallouts],
+			rehypePlugins: [
+				rehypeHeadingIds,
+				[
+					rehypeAutolinkHeadings,
+					{
+						behavior: 'append',
+						properties: {
+							className: ['heading-anchor'],
+							ariaLabel: 'Link to this section',
+						},
+						content: {
+							type: 'text',
+							value: '#',
+						},
 					},
-					content: {
-						type: 'text',
-						value: '#',
-					},
-				},
+				],
 			],
-		],
+		}),
 	},
 	fonts: [
 		{
