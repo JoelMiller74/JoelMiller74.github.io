@@ -6,6 +6,7 @@ export const SITE_DESCRIPTION =
 	'Technical guidance and practical architecture patterns across Microsoft Platforms — focusing on Data Platforms, AI, DevOps, and Cloud Architecture.';
 export const GITHUB_URL = 'https://github.com/JoelMiller74';
 export const GITHUB_REPO_URL = 'https://github.com/JoelMiller74/JoelMiller74.github.io';
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/joel-miller-139b052';
 
 // GitHub Discussions comments via https://giscus.app
 // Enable Discussions on your repo, then fill in repoId and categoryId.

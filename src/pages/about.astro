@@ -5,7 +5,7 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import TopicIcon from '../components/TopicIcon.astro';
-import { GITHUB_URL, SITE_DESCRIPTION, SITE_TITLE, TOPICS } from '../consts';
+import { GITHUB_URL, LINKEDIN_URL, SITE_DESCRIPTION, SITE_TITLE, TOPICS } from '../consts';
 ---
 
 <!doctype html>
@@ -142,11 +142,18 @@ import { GITHUB_URL, SITE_DESCRIPTION, SITE_TITLE, TOPICS } from '../consts';
 					<div>
 						<h1>About {SITE_TITLE}</h1>
 						<p class="lead">
-							Welcome! This blog shares practical engineering guidance, reference architectures, and
-							lessons learned working across Microsoft Platforms.
+							I'm a Cloud Data Architect in financial services software with decades of experience
+							delivering scalable, secure Microsoft-platform solutions across data, AI, and DevOps.
 						</p>
 					</div>
 				</div>
+
+				<p>
+					My work centers on Infrastructure as Code (IaC), automated testing, and proven guidance
+					like the Azure Well-Architected Framework (WAF) and Cloud Adoption Framework (CAF)—with a
+					focus on repeatable engineering and continuous improvement. This blog shares reference
+					architectures, practical patterns, and lessons learned from real-world implementations.
+				</p>
 
 				<h2>Core Focus Areas</h2>
 				<div class="pillars">
@@ -165,11 +172,14 @@ import { GITHUB_URL, SITE_DESCRIPTION, SITE_TITLE, TOPICS } from '../consts';
 
 				<h2>Connect</h2>
 				<p>
-					Explore code samples, Bicep/Terraform templates, and projects on GitHub, or subscribe via
-					RSS to follow new posts as they are published.
+					Connect on LinkedIn, explore code samples and IaC templates on GitHub, or subscribe via
+					RSS for new posts.
 				</p>
 				<div class="connect-actions">
-					<a class="btn-primary" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+					<a class="btn-primary" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+						LinkedIn Profile
+					</a>
+					<a class="btn-secondary" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
 						GitHub Profile
 					</a>
 					<a class="btn-secondary" href="/rss.xml">
