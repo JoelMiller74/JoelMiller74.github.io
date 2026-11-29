@@ -1,0 +1,232 @@
+---
+title: 'How This Blog Is Built: Astro, GitHub Pages, Microsoft Learn–Style UX, and Automated CI/CD'
+description: 'A complete architectural walkthrough of the stack, Microsoft Learn–inspired reading features, automated testing and linting pipeline, and GitHub Actions workflow powering this static technical blog.'
+pubDate: '2026-11-29'
+category: 'DevOps'
+tags: ['astro', 'github-pages', 'github-actions', 'devops', 'playwright', 'vitest', 'pagefind']
+appliesTo: ['GitHub Pages', 'GitHub Actions', 'Astro 7', 'Node.js 24']
+heroImage: '../../assets/building-this-blog-hero.jpg'
+---
+
+import Steps from '../../components/Steps.astro';
+import TabItem from '../../components/TabItem.astro';
+import Tabs from '../../components/Tabs.astro';
+
+Starting a technical blog does not require managing a database, paying for hosting, or maintaining a complex CMS. This site is a **100% static website** built with [Astro](https://astro.build/), stored in a public Git repository, verified by an automated 7-stage quality pipeline, and deployed for free on **GitHub Pages**.
+
+The entire source code is open and available in the repository: [JoelMiller74/JoelMiller74.github.io](https://github.com/JoelMiller74/JoelMiller74.github.io). If you want to build your own engineering blog or documentation portal, this post walks through every layer of the architecture and how all the pieces fit together.
+
+---
+
+## Why Astro + GitHub Pages?
+
+When choosing a stack for a technical blog, three priorities mattered most:
+
+1. **Authoring in Markdown and MDX:** Posts live as plain text files in Git (`src/content/blog/`), reviewed and versioned just like code.
+2. **Zero server maintenance and zero hosting cost:** GitHub Pages serves static HTML, CSS, and optimized images globally over HTTPS at `https://<username>.github.io/`.
+3. **Fast, modern developer experience:** Astro ships **zero JavaScript by default**, validates frontmatter with TypeScript and Zod, optimizes images to WebP automatically, and supports rich Markdown/MDX extensions without heavy runtime frameworks.
+
+```mermaid
+flowchart TD
+  subgraph Authoring["1. Authoring (Git)"]
+    direction LR
+    MD["Markdown / MDX Posts"]
+    IMG["Brand & Post Assets"]
+  end
+
+  subgraph Build["2. Astro 7 Static Build"]
+    direction LR
+    ZOD["Zod Schema Validation"] --> PLUG["Remark / Rehype<br/>(Callouts, Mermaid, Anchors)"] --> EC["Expressive Code<br/>(Light/Dark Themes)"]
+    OPT["Sharp Image Optimization<br/>(WebP)"]
+  end
+
+  subgraph Output["3. Static Output (dist/)"]
+    direction LR
+    HTML["Static HTML, CSS, RSS, Sitemap"] --> PF["Pagefind Search Index"]
+  end
+
+  subgraph Hosting["4. Hosting"]
+    GHP["GitHub Pages (joelmiller74.github.io)"]
+  end
+
+  MD --> ZOD
+  IMG --> OPT
+  EC --> HTML
+  OPT --> HTML
+  PF --> GHP
+```
+
+> [!TIP] Root User Site vs. Project Site
+> Naming your GitHub repository `<your-username>.github.io` publishes your blog at the root URL (`https://<your-username>.github.io/`), avoiding subpath routing configuration.
+
+---
+
+## Core Technology Stack
+
+Every tool in this repository was chosen to keep the site fast, maintainable, and dependency-light. You can inspect the full configuration in [astro.config.mjs](https://github.com/JoelMiller74/JoelMiller74.github.io/blob/main/astro.config.mjs) and [package.json](https://github.com/JoelMiller74/JoelMiller74.github.io/blob/main/package.json).
+
+| Layer                     | Technology                                                               | Purpose                                                                  |
+| :------------------------ | :----------------------------------------------------------------------- | :----------------------------------------------------------------------- |
+| **Static Site Generator** | [Astro 7](https://astro.build/) + `@astrojs/mdx`                         | Static HTML generation, Content Collections, MDX components              |
+| **Markdown Pipeline**     | `@astrojs/markdown-remark` (`unified`)                                   | Custom remark/rehype plugins without deprecated legacy hooks             |
+| **Code Blocks**           | `astro-expressive-code`                                                  | File titles, diffs, terminal frames, Copy buttons, light/dark themes     |
+| **Diagrams**              | `mermaid` + custom remark plugin                                         | Architecture and workflow diagrams authored directly in Markdown         |
+| **Search**                | [Pagefind](https://pagefind.app/)                                        | Static full-text search index built into `dist/pagefind/`                |
+| **Comments**              | [Giscus](https://giscus.app/)                                            | GitHub Discussions–backed comments synced with light/dark mode           |
+| **Syndication & SEO**     | `@astrojs/rss`, `@astrojs/sitemap`, `robots.txt`                         | Automated RSS feed, XML sitemap, Open Graph metadata                     |
+| **Image Optimization**    | Astro `<Image />` + `sharp`                                              | Converts PNG/JPG assets into sized WebP bundles at build time            |
+| **Quality & Testing**     | Prettier, ESLint, `markdownlint-cli2`, `astro check`, Vitest, Playwright | Formatting, static analysis, unit tests, and headless Chromium E2E tests |
+| **CI/CD & Hosting**       | GitHub Actions + GitHub Pages                                            | Automated verification on PRs and zero-touch deployment on `main`        |
+
+---
+
+## Microsoft Learn–Inspired Reader Experience
+
+Because most of the content on this blog focuses on **Microsoft Platforms** (Data Platforms, AI, DevOps, and Architecture), the reading experience intentionally mirrors the most helpful patterns from [Microsoft Learn](https://learn.microsoft.com/):
+
+### 1. Colored Callout Alerts
+
+A custom remark plugin ([src/plugins/remark-callouts.mjs](https://github.com/JoelMiller74/JoelMiller74.github.io/blob/main/src/plugins/remark-callouts.mjs)) transforms standard GitHub/Microsoft Learn blockquote tags into styled, theme-aware callouts with icons and optional custom titles:
+
+- `> [!NOTE]` / `> [!INFO]` — Azure Blue informational callout
+- `> [!TIP]` — Emerald Green best-practice tip
+- `> [!IMPORTANT]` — Violet key architectural requirement
+- `> [!WARNING]` — Amber caution or common pitfall
+- `> [!DANGER]` / `> [!CAUTION]` — Red destructive or high-risk alert
+
+> [!NOTE] Standard Blockquotes Still Work
+> Any blockquote without a `[!...]` tag continues to render as a standard Markdown quote, so you never lose normal Markdown syntax.
+
+### 2. Multi-Tool `<Tabs>` and Numbered `<Steps>`
+
+In `.mdx` articles, lightweight zero-framework Astro components ([Tabs.astro](https://github.com/JoelMiller74/JoelMiller74.github.io/blob/main/src/components/Tabs.astro), [TabItem.astro](https://github.com/JoelMiller74/JoelMiller74.github.io/blob/main/src/components/TabItem.astro), and [Steps.astro](https://github.com/JoelMiller74/JoelMiller74.github.io/blob/main/src/components/Steps.astro)) let readers switch between tools—such as Azure CLI, PowerShell, and Bicep—while persisting their tab choice across the page via `localStorage`.
+
+### 3. Diagrams-as-Code with Mermaid
+
+Instead of maintaining external PNGs that go stale, fenced ` ```mermaid ` blocks are converted by [src/plugins/remark-mermaid.mjs](https://github.com/JoelMiller74/JoelMiller74.github.io/blob/main/src/plugins/remark-mermaid.mjs) into client-rendered SVGs that automatically re-theme when you toggle between Light and Dark mode.
+
+### 4. Navigation, Metadata, and Discovery
+
+- **Sticky "On this page" TOC & `#` heading anchors:** Generated from `##` and `###` headings with `rehype-autolink-headings` so readers can deep-link to any section.
+- **"Applies to" metadata bar & "Edit this page on GitHub":** Articles can list target platforms via `appliesTo` in frontmatter, and every post includes a direct GitHub edit link in the right sidebar.
+- **Guided Series & Prev/Next cards:** Adding `series` and `seriesOrder` in frontmatter automatically links multi-part tutorials with a chapter list and Previous/Next navigation.
+- **Click-to-zoom Image Lightbox:** Clicking any screenshot or diagram inside a post opens a full-screen `<dialog>` preview ([ImageLightbox.astro](https://github.com/JoelMiller74/JoelMiller74.github.io/blob/main/src/components/ImageLightbox.astro)).
+- **Collapsible `<details>` sections:** Native HTML `<details>`/`<summary>` blocks are styled as expandable cards for troubleshooting steps or long outputs.
+- **Static Full-Text Search (`/search`):** Pagefind indexes `<article data-pagefind-body>` content and topic categories at build time with zero backend infrastructure.
+
+> [!TIP] Zero-Flash Light and Dark Mode
+> An inline pre-paint script in [BaseHead.astro](https://github.com/JoelMiller74/JoelMiller74.github.io/blob/main/src/components/BaseHead.astro) sets `data-theme` before the browser paints, preventing a white flash on dark-mode devices. Toggling the theme dispatches a `theme-change` event that live-updates Expressive Code, Mermaid diagrams, and Giscus comments simultaneously.
+
+---
+
+## Automated Linting, Formatting, and Testing
+
+Treating a blog like production software keeps formatting consistent and prevents broken Markdown, dead frontmatter, or JavaScript regressions from ever reaching readers.
+
+### Local Pre-Commit Guardrails
+
+[Husky](https://typicode.github.io/husky/) and `lint-staged` run automatically on every `git commit` (`.husky/pre-commit`):
+
+- **JS / TS / Astro files:** Auto-fixed with ESLint and formatted with Prettier.
+- **CSS / JSON / YAML files:** Formatted with Prettier.
+- **Blog posts (`src/content/blog/**/\*.{md,mdx}`):** Linted with `markdownlint-cli2` and formatted with Prettier.
+
+### The Single Deterministic Command: `npm run verify`
+
+Rather than remembering six different test commands—or letting local checks drift from CI—[scripts/verify.mjs](https://github.com/JoelMiller74/JoelMiller74.github.io/blob/main/scripts/verify.mjs) exposes a single deterministic command (`npm run verify`) that runs **7 sequential stages** and fails fast on the first error:
+
+```mermaid
+flowchart TD
+  S1["1. Format Check<br/>Prettier (~1.5s)"] --> S2["2. Type & Template Check<br/>astro check (~10s)"]
+  S2 --> S3["3. Code Lint<br/>ESLint + jsx-a11y (~3.5s)"]
+  S3 --> S4["4. Markdown Lint<br/>markdownlint-cli2 (~1s)"]
+  S4 --> S5["5. Unit Tests<br/>Vitest: 9 tests (~1s)"]
+  S5 --> S6["6. Production Build + Search<br/>astro build + pagefind (~6.5s)"]
+  S6 --> S7["7. E2E Smoke Tests<br/>Playwright Chromium (~2.5s)"]
+```
+
+- **Unit tests (`tests/unit/`, Vitest):** Verify reading-time estimation, topic lookup helpers, and AST output from both custom remark plugins (`remark-callouts` and `remark-mermaid`).
+- **E2E smoke tests (`tests/e2e/smoke.spec.ts`, Playwright):** Launch headless Chromium against the actual built `dist/` output to verify zero console errors, theme toggling and light/dark hero banner swapping, interactive `<Tabs>` switching, Image Lightbox open/close, and live Pagefind search results on `/search`.
+
+> [!CAUTION] Always Test Against the Built Output for Search
+> Pagefind generates its index inside `dist/pagefind/` during `npm run build`. Running `npm run dev` will not populate search results—use `npm run verify` or `npm run build && npm run preview` to test search locally.
+
+For the full test inventory, expected outputs, and timing benchmarks, see [docs/testing.md](https://github.com/JoelMiller74/JoelMiller74.github.io/blob/main/docs/testing.md).
+
+---
+
+## CI/CD Automation with GitHub Actions
+
+Deployment is fully automated by [.github/workflows/deploy.yml](https://github.com/JoelMiller74/JoelMiller74.github.io/blob/main/.github/workflows/deploy.yml) using Node.js 24 and Node 24–native GitHub Actions (`actions/checkout@v7`, `actions/setup-node@v7`, `actions/upload-pages-artifact@v5`, and `actions/deploy-pages@v5`):
+
+```mermaid
+flowchart LR
+  PR["Pull Request to main"] --> VERIFY["verify-and-build Job<br/>npm ci → Playwright Chromium → npm run verify"]
+  PUSH["Push to main / Manual Dispatch"] --> VERIFY
+  VERIFY -->|PR only| DONE["Checks Reported on PR<br/>(No Deployment)"]
+  VERIFY -->|Push to main| UPLOAD["Upload ./dist Artifact"]
+  UPLOAD --> DEPLOY["deploy Job<br/>Publish to GitHub Pages"]
+```
+
+Because the GitHub Actions workflow calls the **exact same `npm run verify` script** used locally:
+
+- Every pull request runs formatting, TypeScript checks, ESLint, Markdownlint, Vitest unit tests, Astro + Pagefind build, and Playwright Chromium smoke tests before merging.
+- Any failure blocks deployment automatically.
+- Merging or pushing to `main` publishes the verified `dist/` bundle to GitHub Pages in about a minute.
+
+> [!IMPORTANT] Keep GitHub Actions on Current Node Runtimes
+> GitHub periodically deprecates older Action runtimes (such as Node.js 20). Using the current major tags (`@v7` for `checkout`/`setup-node`, `@v5` for `upload-pages-artifact`/`deploy-pages`) keeps builds warning-free and aligned with Node 24 runners.
+
+---
+
+## How to Start Your Own Blog in Minutes
+
+Want to build a similar site for yourself? You can either scaffold a fresh Astro blog or clone [JoelMiller74/JoelMiller74.github.io](https://github.com/JoelMiller74/JoelMiller74.github.io) as a starting point:
+
+<Tabs syncKey="setup">
+<TabItem label="Start Fresh with Astro">
+
+```powershell
+npm create astro@latest my-blog -- --template blog
+cd my-blog
+npm run dev
+```
+
+</TabItem>
+<TabItem label="Clone This Repo as a Template">
+
+```powershell
+git clone https://github.com/JoelMiller74/JoelMiller74.github.io.git my-blog
+cd my-blog
+npm install
+npm run verify
+```
+
+</TabItem>
+</Tabs>
+
+<Steps>
+
+1. **Create a public GitHub repository** named `<your-username>.github.io`.
+
+2. **Scaffold or clone the project** using one of the commands above and preview locally with `npm run dev`.
+
+3. **Configure your site URL and identity** in `astro.config.mjs` (`site: 'https://<your-username>.github.io'`) and `src/consts.ts`.
+
+4. **Enable GitHub Pages** in your repository under **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**.
+
+5. **Push to `main`**—GitHub Actions runs `npm run verify` and publishes your blog automatically.
+
+</Steps>
+
+<details>
+<summary>Explore the repository documentation and key files</summary>
+
+- [Repository Root (README.md)](https://github.com/JoelMiller74/JoelMiller74.github.io/blob/main/README.md)
+- [Authoring Guide (docs/authoring-guide.md)](https://github.com/JoelMiller74/JoelMiller74.github.io/blob/main/docs/authoring-guide.md)
+- [Site Management Guide (docs/site-management.md)](https://github.com/JoelMiller74/JoelMiller74.github.io/blob/main/docs/site-management.md)
+- [Testing & Verification Guide (docs/testing.md)](https://github.com/JoelMiller74/JoelMiller74.github.io/blob/main/docs/testing.md)
+- [GitHub Actions Workflow (.github/workflows/deploy.yml)](https://github.com/JoelMiller74/JoelMiller74.github.io/blob/main/.github/workflows/deploy.yml)
+- [Deterministic Verification Runner (scripts/verify.mjs)](https://github.com/JoelMiller74/JoelMiller74.github.io/blob/main/scripts/verify.mjs)
+
+</details>

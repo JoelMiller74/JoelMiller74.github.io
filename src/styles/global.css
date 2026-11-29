@@ -251,13 +251,39 @@ img {
 
 /* Mermaid diagram containers */
 .mermaid-block {
+	position: relative;
 	margin: 1.75rem 0;
-	padding: 1.35rem 1rem;
+	padding: 1.35rem 1rem 2rem;
 	background: var(--bg);
 	border: 1px solid var(--border);
 	border-radius: 12px;
 	overflow-x: auto;
 	text-align: center;
+	cursor: zoom-in;
+	transition:
+		border-color 0.15s ease,
+		box-shadow 0.15s ease;
+}
+
+.mermaid-block:hover {
+	border-color: var(--accent);
+	box-shadow: var(--shadow-md);
+}
+
+.mermaid-block::after {
+	content: 'Click diagram to expand';
+	position: absolute;
+	right: 0.85rem;
+	bottom: 0.45rem;
+	font-size: 0.72rem;
+	color: var(--text-muted);
+	opacity: 0.75;
+	pointer-events: none;
+}
+
+.mermaid-block:hover::after {
+	color: var(--accent);
+	opacity: 1;
 }
 
 .mermaid-block pre.mermaid {

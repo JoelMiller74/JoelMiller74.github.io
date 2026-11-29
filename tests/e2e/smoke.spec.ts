@@ -59,6 +59,15 @@ test.describe('blog smoke tests', () => {
 		await dialog.locator('.lightbox-close').click();
 		await expect(dialog).toBeHidden();
 
+		// Verify Mermaid diagram click opens Lightbox with expanded SVG
+		const mermaidSvg = page.locator('.mermaid-block svg').first();
+		await expect(mermaidSvg).toBeVisible();
+		await page.locator('.mermaid-block').first().click();
+		await expect(dialog).toBeVisible();
+		await expect(dialog.locator('#lightbox-svg svg')).toBeVisible();
+		await dialog.locator('.lightbox-close').click();
+		await expect(dialog).toBeHidden();
+
 		expect(errors).toEqual([]);
 	});
 
