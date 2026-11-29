@@ -37,27 +37,32 @@ flowchart LR
 Use `<Tabs syncKey="tool">` in `.mdx` posts to present Azure CLI, PowerShell, and Bicep instructions side by side:
 
 <Tabs syncKey="tool">
-	<TabItem label="Azure CLI">
-		```bash
-		az group create --name rg-platform-prod --location eastus2
-		```
-	</TabItem>
-	<TabItem label="PowerShell">
-		```powershell
-		New-AzResourceGroup -Name 'rg-platform-prod' -Location 'eastus2'
-		```
-	</TabItem>
-	<TabItem label="Bicep">
-		```bicep title="main.bicep"
-		targetScope = 'subscription'
+<TabItem label="Azure CLI">
 
-    	resource rg 'Microsoft.Resources/resourceGroups@2024-03-01' = {
-    	  name: 'rg-platform-prod'
-    	  location: 'eastus2'
-    	}
-    	```
-    </TabItem>
+```bash
+az group create --name rg-platform-prod --location eastus2
+```
 
+</TabItem>
+<TabItem label="PowerShell">
+
+```powershell
+New-AzResourceGroup -Name 'rg-platform-prod' -Location 'eastus2'
+```
+
+</TabItem>
+<TabItem label="Bicep">
+
+```bicep title="main.bicep"
+targetScope = 'subscription'
+
+resource rg 'Microsoft.Resources/resourceGroups@2024-03-01' = {
+  name: 'rg-platform-prod'
+  location: 'eastus2'
+}
+```
+
+</TabItem>
 </Tabs>
 
 ## Step-by-Step Publishing Workflow
