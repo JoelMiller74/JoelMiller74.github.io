@@ -38,22 +38,23 @@ npm run preview
 
 ## Available Scripts
 
-| Command                | Description                                                                           |
-| :--------------------- | :------------------------------------------------------------------------------------ |
-| `npm run dev`          | Start the local Astro dev server with live reload                                     |
-| `npm run build`        | Run `astro build` and generate the Pagefind search index in `dist/pagefind`           |
-| `npm run preview`      | Serve the production `dist/` build locally                                            |
-| `npm run check`        | Run `astro check` for Astro & TypeScript diagnostics                                  |
-| `npm run lint`         | Run ESLint across JS, TS, and Astro files                                             |
-| `npm run lint:fix`     | Auto-fix ESLint issues                                                                |
-| `npm run lint:md`      | Lint blog posts in `src/content/blog/` with `markdownlint-cli2`                       |
-| `npm run format`       | Format repository files with Prettier                                                 |
-| `npm run format:check` | Verify Prettier formatting without modifying files                                    |
-| `npm run test`         | Run Vitest unit tests (`tests/unit/`)                                                 |
-| `npm run test:e2e`     | Run Playwright E2E smoke tests (`tests/e2e/`)                                         |
-| `npm run verify`       | Run the full deterministic verification suite (format, check, lint, test, build, E2E) |
-| `npm run verify:fast`  | Run all verification checks and build without Playwright E2E                          |
-| `npm run reset-site`   | Interactive wizard to reset posts, branding, and metadata for a new site owner        |
+| Command                      | Description                                                                           |
+| :--------------------------- | :------------------------------------------------------------------------------------ |
+| `npm run dev`                | Start the local Astro dev server with live reload                                     |
+| `npm run build`              | Run `astro build` and generate the Pagefind search index in `dist/pagefind`           |
+| `npm run preview`            | Serve the production `dist/` build locally                                            |
+| `npm run check`              | Run `astro check` for Astro & TypeScript diagnostics                                  |
+| `npm run lint`               | Run ESLint across JS, TS, and Astro files                                             |
+| `npm run lint:fix`           | Auto-fix ESLint issues                                                                |
+| `npm run lint:md`            | Lint blog posts in `src/content/blog/` with `markdownlint-cli2`                       |
+| `npm run format`             | Format repository files with Prettier                                                 |
+| `npm run format:check`       | Verify Prettier formatting without modifying files                                    |
+| `npm run test`               | Run Vitest unit tests (`tests/unit/`)                                                 |
+| `npm run test:e2e`           | Run Playwright E2E smoke tests (`tests/e2e/`)                                         |
+| `npm run verify`             | Run the full deterministic verification suite (format, check, lint, test, build, E2E) |
+| `npm run verify:fast`        | Run all verification checks and build without Playwright E2E                          |
+| `npm run reset-site`         | Interactive wizard to reset posts, branding, and metadata for a new site owner        |
+| `npm run reset-site:dry-run` | Preview what `reset-site` would change without modifying any files                    |
 
 ## Project Structure
 

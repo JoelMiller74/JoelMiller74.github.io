@@ -12,7 +12,7 @@ import {
 	updateAstroConfigSite,
 } from './reset-helpers.mjs';
 
-const isDryRun = process.argv.includes('--dry-run');
+const isDryRun = process.argv.includes('--dry-run') || process.env.npm_config_dry_run === 'true';
 const rootDir = process.cwd();
 const resetDir = path.join(rootDir, 'src', 'reset');
 const blogDir = path.join(rootDir, 'src', 'content', 'blog');

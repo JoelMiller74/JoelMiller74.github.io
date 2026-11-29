@@ -76,7 +76,7 @@ If you forked this repository to start your own blog, run the interactive reset 
 
 ```powershell
 # Preview changes without modifying any files
-npm run reset-site -- --dry-run
+npm run reset-site:dry-run
 
 # Run the interactive reset (prompts for confirmation + your site details)
 npm run reset-site

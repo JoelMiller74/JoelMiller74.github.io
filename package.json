@@ -21,6 +21,7 @@
     "verify": "node scripts/verify.mjs",
     "verify:fast": "node scripts/verify.mjs --skip-e2e",
     "reset-site": "node src/reset/reset-site.mjs",
+    "reset-site:dry-run": "node src/reset/reset-site.mjs --dry-run",
     "prepare": "husky"
   },
   "lint-staged": {
