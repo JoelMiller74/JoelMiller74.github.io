@@ -50,10 +50,10 @@ const { syncKey } = Astro.props;
 				if (broadcast && syncKey) {
 					try {
 						localStorage.setItem(`learn-tabs:${syncKey}`, label);
-					} catch {}
-					window.dispatchEvent(
-						new CustomEvent('learn-tab-sync', { detail: { syncKey, label } }),
-					);
+					} catch {
+						// Ignore storage access errors (e.g. private browsing)
+					}
+					window.dispatchEvent(new CustomEvent('learn-tab-sync', { detail: { syncKey, label } }));
 				}
 			};
 
@@ -97,7 +97,9 @@ const { syncKey } = Astro.props;
 					if (saved && panels.some((p) => p.dataset.label === saved)) {
 						initialLabel = saved;
 					}
-				} catch {}
+				} catch {
+					// Ignore storage access errors (e.g. private browsing)
+				}
 			}
 			activate(initialLabel, false);
 
@@ -143,7 +145,10 @@ const { syncKey } = Astro.props;
 		padding: 0.55rem 0.9rem;
 		cursor: pointer;
 		border-radius: 6px 6px 0 0;
-		transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+		transition:
+			color 0.15s ease,
+			background-color 0.15s ease,
+			border-color 0.15s ease;
 	}
 	.learn-tabs-list :global(.learn-tab-btn:hover) {
 		color: var(--text-strong);

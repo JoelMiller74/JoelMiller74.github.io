@@ -10,20 +10,50 @@ const { tone, size = 22 } = Astro.props;
 ---
 
 {tone === 'data' && (
-	<svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+	<svg
+		viewBox="0 0 24 24"
+		width={size}
+		height={size}
+		fill="none"
+		stroke="currentColor"
+		stroke-width="1.8"
+		stroke-linecap="round"
+		stroke-linejoin="round"
+		aria-hidden="true"
+	>
 		<ellipse cx="12" cy="5" rx="8" ry="3"></ellipse>
 		<path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"></path>
 		<path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"></path>
 	</svg>
 )}
 {tone === 'ai' && (
-	<svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+	<svg
+		viewBox="0 0 24 24"
+		width={size}
+		height={size}
+		fill="none"
+		stroke="currentColor"
+		stroke-width="1.8"
+		stroke-linecap="round"
+		stroke-linejoin="round"
+		aria-hidden="true"
+	>
 		<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path>
 		<path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"></path>
 	</svg>
 )}
 {tone === 'devops' && (
-	<svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+	<svg
+		viewBox="0 0 24 24"
+		width={size}
+		height={size}
+		fill="none"
+		stroke="currentColor"
+		stroke-width="1.8"
+		stroke-linecap="round"
+		stroke-linejoin="round"
+		aria-hidden="true"
+	>
 		<circle cx="6" cy="6" r="2.5"></circle>
 		<circle cx="18" cy="6" r="2.5"></circle>
 		<circle cx="18" cy="18" r="2.5"></circle>
@@ -32,7 +62,17 @@ const { tone, size = 22 } = Astro.props;
 	</svg>
 )}
 {tone === 'arch' && (
-	<svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+	<svg
+		viewBox="0 0 24 24"
+		width={size}
+		height={size}
+		fill="none"
+		stroke="currentColor"
+		stroke-width="1.8"
+		stroke-linecap="round"
+		stroke-linejoin="round"
+		aria-hidden="true"
+	>
 		<polygon points="12 3 21 7.5 12 12 3 7.5 12 3"></polygon>
 		<polyline points="3 12 12 16.5 21 12"></polyline>
 		<polyline points="3 16.5 12 21 21 16.5"></polyline>

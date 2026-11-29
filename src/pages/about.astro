@@ -62,7 +62,9 @@ import { GITHUB_URL, SITE_DESCRIPTION, SITE_TITLE, TOPICS } from '../consts';
 				border: 1px solid var(--border);
 				background: var(--bg);
 				text-decoration: none;
-				transition: border-color 0.15s ease, transform 0.15s ease;
+				transition:
+					border-color 0.15s ease,
+					transform 0.15s ease;
 			}
 			.pillar:hover {
 				border-color: var(--accent);
@@ -170,7 +172,9 @@ import { GITHUB_URL, SITE_DESCRIPTION, SITE_TITLE, TOPICS } from '../consts';
 					<a class="btn-primary" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
 						GitHub Profile
 					</a>
-					<a class="btn-secondary" href="/rss.xml">Subscribe via RSS</a>
+					<a class="btn-secondary" href="/rss.xml">
+						Subscribe via RSS
+					</a>
 				</div>
 			</div>
 		</main>

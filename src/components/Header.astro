@@ -28,7 +28,17 @@ import HeaderLink from './HeaderLink.astro';
 
 		<div class="actions">
 			<a class="icon-btn" href="/search" title="Search posts" aria-label="Search posts">
-				<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<svg
+					viewBox="0 0 24 24"
+					width="18"
+					height="18"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
 					<circle cx="11" cy="11" r="7"></circle>
 					<line x1="21" y1="21" x2="16.65" y2="16.65"></line>
 				</svg>
@@ -41,24 +51,63 @@ import HeaderLink from './HeaderLink.astro';
 				aria-label="Toggle color theme"
 				title="Toggle light/dark mode"
 			>
-				<svg class="sun-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<svg
+					class="sun-icon"
+					viewBox="0 0 24 24"
+					width="18"
+					height="18"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
 					<circle cx="12" cy="12" r="4"></circle>
 					<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
 				</svg>
-				<svg class="moon-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<svg
+					class="moon-icon"
+					viewBox="0 0 24 24"
+					width="18"
+					height="18"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
 					<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
 				</svg>
 			</button>
 
 			<a class="icon-btn" href="/rss.xml" title="RSS Feed" aria-label="RSS Feed">
-				<svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+				<svg
+					viewBox="0 0 24 24"
+					aria-hidden="true"
+					width="18"
+					height="18"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				>
 					<path d="M4 11a9 9 0 0 1 9 9"></path>
 					<path d="M4 4a16 16 0 0 1 16 16"></path>
 					<circle cx="5" cy="19" r="1"></circle>
 				</svg>
 			</a>
 
-			<a class="icon-btn" href={GITHUB_URL} target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub Profile">
+			<a
+				class="icon-btn"
+				href={GITHUB_URL}
+				target="_blank"
+				rel="noopener noreferrer"
+				title="GitHub"
+				aria-label="GitHub Profile"
+			>
 				<svg viewBox="0 0 16 16" aria-hidden="true" width="18" height="18">
 					<path
 						fill="currentColor"
@@ -141,7 +190,9 @@ import HeaderLink from './HeaderLink.astro';
 		text-decoration: none;
 		font-size: 0.94rem;
 		font-weight: 700;
-		transition: color 0.15s ease, background-color 0.15s ease;
+		transition:
+			color 0.15s ease,
+			background-color 0.15s ease;
 	}
 	.internal-links :global(a:hover) {
 		color: var(--text-strong);
@@ -168,7 +219,10 @@ import HeaderLink from './HeaderLink.astro';
 		color: var(--text-muted);
 		cursor: pointer;
 		text-decoration: none;
-		transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+		transition:
+			color 0.15s ease,
+			background-color 0.15s ease,
+			border-color 0.15s ease;
 	}
 	.icon-btn:hover {
 		color: var(--text-strong);

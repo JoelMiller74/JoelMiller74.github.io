@@ -43,7 +43,9 @@ const {
 
 const topic = getTopicByName(category);
 const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
-const editUrl = filePath ? `${GITHUB_REPO_URL}/edit/main/${filePath.replace(/\\/g, '/')}` : undefined;
+const editUrl = filePath
+	? `${GITHUB_REPO_URL}/edit/main/${filePath.replace(/\\/g, '/')}`
+	: undefined;
 const currentSeriesIndex = seriesPosts.findIndex((p) => p.id === postId);
 const hasSidebar = tocHeadings.length > 0 || Boolean(editUrl);
 ---
@@ -249,7 +251,9 @@ const hasSidebar = tocHeadings.length > 0 || Boolean(editUrl);
 				border: 1px solid var(--border);
 				background: var(--bg);
 				text-decoration: none;
-				transition: border-color 0.15s ease, transform 0.15s ease;
+				transition:
+					border-color 0.15s ease,
+					transform 0.15s ease;
 			}
 			.pager-card:hover {
 				border-color: var(--accent);
@@ -329,7 +333,9 @@ const hasSidebar = tocHeadings.length > 0 || Boolean(editUrl);
 				font-size: 0.82rem;
 				font-weight: 700;
 				text-decoration: none;
-				transition: border-color 0.15s ease, color 0.15s ease;
+				transition:
+					border-color 0.15s ease,
+					color 0.15s ease;
 			}
 			.edit-link:hover {
 				border-color: var(--accent);
@@ -362,7 +368,9 @@ const hasSidebar = tocHeadings.length > 0 || Boolean(editUrl);
 	<body>
 		<Header />
 		<main>
-			<a class="back-link" href="/blog">&larr; Back to all posts</a>
+			<a class="back-link" href="/blog">
+				&larr; Back to all posts
+			</a>
 
 			{heroImage && (
 				<div class="hero-image">
@@ -406,7 +414,17 @@ const hasSidebar = tocHeadings.length > 0 || Boolean(editUrl);
 						{appliesTo.length > 0 && (
 							<div class="applies-to">
 								<span class="applies-to-label">
-									<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+									<svg
+										viewBox="0 0 24 24"
+										width="15"
+										height="15"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2.2"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										aria-hidden="true"
+									>
 										<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
 										<polyline points="22 4 12 14.01 9 11.01"></polyline>
 									</svg>
@@ -504,7 +522,17 @@ const hasSidebar = tocHeadings.length > 0 || Boolean(editUrl);
 
 						{editUrl && (
 							<a class="edit-link" href={editUrl} target="_blank" rel="noopener noreferrer">
-								<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<svg
+									viewBox="0 0 24 24"
+									width="15"
+									height="15"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+								>
 									<path d="M12 20h9"></path>
 									<path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
 								</svg>

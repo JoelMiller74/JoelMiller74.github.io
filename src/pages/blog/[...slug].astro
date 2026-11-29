@@ -18,9 +18,7 @@ export async function getStaticPaths() {
 				.filter((p) => p.data.series === post.data.series)
 				.sort((a, b) => {
 					const orderDiff = (a.data.seriesOrder ?? 999) - (b.data.seriesOrder ?? 999);
-					return orderDiff !== 0
-						? orderDiff
-						: a.data.pubDate.valueOf() - b.data.pubDate.valueOf();
+					return orderDiff !== 0 ? orderDiff : a.data.pubDate.valueOf() - b.data.pubDate.valueOf();
 				});
 
 			seriesPosts = inSeries.map((p) => ({

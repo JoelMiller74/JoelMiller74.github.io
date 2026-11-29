@@ -75,7 +75,10 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 				border-radius: 14px;
 				padding: 1.5rem 1.65rem;
 				box-shadow: var(--shadow-sm);
-				transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+				transition:
+					border-color 0.18s ease,
+					box-shadow 0.18s ease,
+					transform 0.18s ease;
 			}
 			.post-card:hover {
 				border-color: var(--accent);
@@ -127,9 +130,13 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 			</div>
 
 			<div class="topic-filters">
-				<a class="topic-pill active" href="/blog">All ({posts.length})</a>
+				<a class="topic-pill active" href="/blog">
+					All ({posts.length})
+				</a>
 				{TOPICS.map((topic) => (
-					<a class="topic-pill" href={`/topics/${topic.slug}/`}>{topic.name}</a>
+					<a class="topic-pill" href={`/topics/${topic.slug}/`}>
+						{topic.name}
+					</a>
 				))}
 			</div>
 

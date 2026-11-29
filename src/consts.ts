@@ -63,7 +63,7 @@ export function estimateReadingTime(body?: string): string {
 	if (!body) return '1 min read';
 	const words = body
 		.replace(/```[\s\S]*?```/g, ' ')
-		.replace(/[#*_`>\-\[\]()]/g, ' ')
+		.replace(/[#*_`>\-[\]()]/g, ' ')
 		.trim()
 		.split(/\s+/)
 		.filter(Boolean).length;

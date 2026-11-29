@@ -1,5 +1,7 @@
 <dialog id="image-lightbox" class="lightbox" aria-label="Image preview">
-	<button type="button" class="lightbox-close" aria-label="Close image preview">&times;</button>
+	<button type="button" class="lightbox-close" aria-label="Close image preview">
+		&times;
+	</button>
 	<figure class="lightbox-figure">
 		<img id="lightbox-img" src="" alt="" />
 		<figcaption id="lightbox-caption"></figcaption>
@@ -22,11 +24,13 @@
 			dialog.showModal();
 		};
 
-		document.querySelectorAll<HTMLImageElement>('article.prose img:not(.author-bio-avatar)').forEach((img) => {
-			img.addEventListener('click', () => {
-				openImage(img.currentSrc || img.src, img.alt || '');
+		document
+			.querySelectorAll<HTMLImageElement>('article.prose img:not(.author-bio-avatar)')
+			.forEach((img) => {
+				img.addEventListener('click', () => {
+					openImage(img.currentSrc || img.src, img.alt || '');
+				});
 			});
-		});
 
 		closeBtn?.addEventListener('click', () => dialog.close());
 		dialog.addEventListener('click', (e) => {

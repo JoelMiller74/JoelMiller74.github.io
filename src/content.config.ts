@@ -14,9 +14,7 @@ const blog = defineCollection({
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
 			heroImage: z.optional(image()),
-			category: z
-				.enum(['Data Platforms', 'AI', 'DevOps', 'Architecture'])
-				.optional(),
+			category: z.enum(['Data Platforms', 'AI', 'DevOps', 'Architecture']).optional(),
 			tags: z.array(z.string()).default([]),
 			appliesTo: z.array(z.string()).default([]),
 			series: z.string().optional(),

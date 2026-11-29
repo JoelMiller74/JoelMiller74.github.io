@@ -51,17 +51,19 @@ Use `<Tabs syncKey="tool">` in `.mdx` posts to present Azure CLI, PowerShell, an
 		```bicep title="main.bicep"
 		targetScope = 'subscription'
 
-		resource rg 'Microsoft.Resources/resourceGroups@2024-03-01' = {
-		  name: 'rg-platform-prod'
-		  location: 'eastus2'
-		}
-		```
-	</TabItem>
+    	resource rg 'Microsoft.Resources/resourceGroups@2024-03-01' = {
+    	  name: 'rg-platform-prod'
+    	  location: 'eastus2'
+    	}
+    	```
+    </TabItem>
+
 </Tabs>
 
 ## Step-by-Step Publishing Workflow
 
 <Steps>
+
 1. **Create a new post** inside `src/content/blog/` using `.md` (standard Markdown) or `.mdx` (when using `<Tabs>` or `<Steps>`).
 
 2. **Preview locally** while editing:
@@ -78,6 +80,7 @@ Use `<Tabs syncKey="tool">` in `.mdx` posts to present Azure CLI, PowerShell, an
    ```
 
 4. **Commit and push to `main`** to trigger the automated GitHub Pages deployment.
+
 </Steps>
 
 > [!TIP] Draft Mode

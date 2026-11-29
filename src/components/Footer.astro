@@ -8,32 +8,53 @@ const today = new Date();
 	<div class="footer-inner">
 		<div class="footer-brand">
 			<strong>{SITE_TITLE}</strong>
-			<p>Practical engineering guidance across Microsoft Platforms — Data, AI, DevOps &amp; Architecture.</p>
+			<p>
+				Practical engineering guidance across Microsoft Platforms — Data, AI, DevOps &amp;
+				Architecture.
+			</p>
 		</div>
 		<div class="footer-columns">
 			<div>
 				<h3>Topics</h3>
 				<ul>
 					{TOPICS.map((topic) => (
-						<li><a href={`/topics/${topic.slug}/`}>{topic.name}</a></li>
+						<li>
+							<a href={`/topics/${topic.slug}/`}>{topic.name}</a>
+						</li>
 					))}
 				</ul>
 			</div>
 			<div>
 				<h3>Site</h3>
 				<ul>
-					<li><a href="/blog">All Posts</a></li>
-					<li><a href="/search">Search</a></li>
-					<li><a href="/about">About</a></li>
-					<li><a href="/rss.xml">RSS Feed</a></li>
-					<li><a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+					<li>
+						<a href="/blog">All Posts</a>
+					</li>
+					<li>
+						<a href="/search">Search</a>
+					</li>
+					<li>
+						<a href="/about">About</a>
+					</li>
+					<li>
+						<a href="/rss.xml">RSS Feed</a>
+					</li>
+					<li>
+						<a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+							GitHub
+						</a>
+					</li>
 				</ul>
 			</div>
 		</div>
 	</div>
 	<div class="footer-bottom">
-		<span>&copy; {today.getFullYear()} {SITE_TITLE}. All rights reserved.</span>
-		<span>Built with <a href="https://astro.build/">Astro</a> &middot; Hosted on GitHub Pages</span>
+		<span>
+			&copy; {today.getFullYear()} {SITE_TITLE}. All rights reserved.
+		</span>
+		<span>
+			Built with <a href="https://astro.build/">Astro</a> &middot; Hosted on GitHub Pages
+		</span>
 	</div>
 </footer>
 

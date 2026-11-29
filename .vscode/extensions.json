@@ -3,7 +3,10 @@
     "astro-build.astro-vscode",
     "unifiedjs.vscode-mdx",
     "google.google-antigravity",
-    "github.vscode-github-actions"
+    "github.vscode-github-actions",
+    "editorconfig.editorconfig",
+    "esbenp.prettier-vscode",
+    "dbaeumer.vscode-eslint"
   ],
   "unwantedRecommendations": []
 }
