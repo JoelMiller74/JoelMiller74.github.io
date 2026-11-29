@@ -1,0 +1,187 @@
+---
+import { Image } from 'astro:assets';
+import avatarProfile from '../assets/brand/avatar-profile.jpg';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import TopicIcon from '../components/TopicIcon.astro';
+import { GITHUB_URL, LINKEDIN_URL, SITE_DESCRIPTION, SITE_TITLE, TOPICS } from '../consts';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`About — ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
+		<style>
+			.card {
+				background: var(--bg-elevated);
+				border: 1px solid var(--border);
+				border-radius: 16px;
+				padding: 2.5rem 2.75rem;
+				box-shadow: var(--shadow-md);
+			}
+			.profile-header {
+				display: flex;
+				align-items: center;
+				gap: 1.5rem;
+				margin-bottom: 1.5rem;
+			}
+			.profile-avatar {
+				width: 96px;
+				height: 96px;
+				border-radius: 50%;
+				object-fit: cover;
+				flex-shrink: 0;
+				border: 3px solid var(--accent-soft);
+				box-shadow: var(--shadow-md);
+			}
+			.profile-header h1 {
+				margin-bottom: 0.35rem;
+			}
+			.lead {
+				font-size: 1.05rem;
+				color: var(--text-muted);
+				max-width: 65ch;
+				margin: 0;
+			}
+			.card h2 {
+				font-size: 1.35rem;
+				margin: 2.25rem 0 1rem;
+			}
+			.pillars {
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: 1rem;
+				margin-top: 1rem;
+			}
+			.pillar {
+				display: flex;
+				gap: 0.9rem;
+				padding: 1.15rem 1.25rem;
+				border-radius: 12px;
+				border: 1px solid var(--border);
+				background: var(--bg);
+				text-decoration: none;
+				transition:
+					border-color 0.15s ease,
+					transform 0.15s ease;
+			}
+			.pillar:hover {
+				border-color: var(--accent);
+				transform: translateY(-2px);
+			}
+			.pillar-icon {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				width: 38px;
+				height: 38px;
+				border-radius: 9px;
+				flex-shrink: 0;
+			}
+			.pillar[data-tone='data'] .pillar-icon {
+				background: var(--tone-data-bg);
+				color: var(--tone-data);
+			}
+			.pillar[data-tone='ai'] .pillar-icon {
+				background: var(--tone-ai-bg);
+				color: var(--tone-ai);
+			}
+			.pillar[data-tone='devops'] .pillar-icon {
+				background: var(--tone-devops-bg);
+				color: var(--tone-devops);
+			}
+			.pillar[data-tone='arch'] .pillar-icon {
+				background: var(--tone-arch-bg);
+				color: var(--tone-arch);
+			}
+			.pillar strong {
+				display: block;
+				margin-bottom: 0.25rem;
+				color: var(--text-strong);
+			}
+			.pillar p {
+				margin: 0;
+				font-size: 0.88rem;
+				color: var(--text-muted);
+				line-height: 1.5;
+			}
+			.connect-actions {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.75rem;
+				margin-top: 1rem;
+			}
+			@media (max-width: 720px) {
+				.card {
+					padding: 1.6rem 1.25rem;
+				}
+				.profile-header {
+					flex-direction: column;
+					align-items: flex-start;
+				}
+				.pillars {
+					grid-template-columns: 1fr;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<div class="card">
+				<div class="profile-header">
+					<Image
+						src={avatarProfile}
+						alt={SITE_TITLE}
+						width={192}
+						height={192}
+						format="webp"
+						class="profile-avatar"
+					/>
+					<div>
+						<h1>About {SITE_TITLE}</h1>
+						<p class="lead">{{AUTHOR_BIO}}</p>
+					</div>
+				</div>
+
+				<h2>Core Focus Areas</h2>
+				<div class="pillars">
+					{TOPICS.map((topic) => (
+						<a class="pillar" data-tone={topic.tone} href={`/topics/${topic.slug}/`}>
+							<span class="pillar-icon">
+								<TopicIcon tone={topic.tone} size={20} />
+							</span>
+							<div>
+								<strong>{topic.name}</strong>
+								<p>{topic.description}</p>
+							</div>
+						</a>
+					))}
+				</div>
+
+				<h2>Connect</h2>
+				<p>Explore projects on GitHub or subscribe via RSS for new posts.</p>
+				<div class="connect-actions">
+					{LINKEDIN_URL && (
+						<a class="btn-primary" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+							LinkedIn Profile
+						</a>
+					)}
+					<a
+						class={LINKEDIN_URL ? 'btn-secondary' : 'btn-primary'}
+						href={GITHUB_URL}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						GitHub Profile
+					</a>
+					<a class="btn-secondary" href="/rss.xml">
+						Subscribe via RSS
+					</a>
+				</div>
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>

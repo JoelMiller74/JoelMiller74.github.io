@@ -1,0 +1,60 @@
+---
+title: 'Getting Started with {{SITE_TITLE}}'
+description: 'Starter post explaining how to customize your branding, author new Markdown or MDX articles, and publish to GitHub Pages.'
+pubDate: '{{TODAY_ISO}}'
+category: 'Architecture'
+tags: ['astro', 'github-pages', 'getting-started']
+appliesTo: ['Astro 7', 'GitHub Pages', 'Azure']
+heroImage: '../../assets/blog-placeholder-3.jpg'
+---
+
+import Steps from '../../components/Steps.astro';
+import TabItem from '../../components/TabItem.astro';
+import Tabs from '../../components/Tabs.astro';
+
+Welcome to **{{SITE_TITLE}}**! Your blog has been reset and configured for `{{SITE_URL}}`.
+
+## Publishing Flow
+
+```mermaid
+flowchart LR
+  A["Markdown / MDX Post"] --> B["npm run verify"] --> C["Git Push to main"] --> D["GitHub Pages"]
+```
+
+## Quick Commands
+
+<Tabs syncKey="commands">
+<TabItem label="Develop Locally">
+
+```powershell
+npm run dev
+```
+
+</TabItem>
+<TabItem label="Verify Everything">
+
+```powershell
+npm run verify
+```
+
+</TabItem>
+</Tabs>
+
+## Next Steps
+
+<Steps>
+
+1. **Replace the placeholder brand images** in `src/assets/brand/` (`avatar-profile.jpg`, `site-header-banner.jpg`, `site-header-banner-dark.jpg`) with your own artwork.
+
+2. **Customize your bio and topic pillars** in `src/pages/about.astro`, `src/consts.ts`, and `src/content.config.ts`.
+
+3. **Write your first post** in `src/content/blog/` using `src/content/blog/template.md` as a starting point.
+
+4. **Enable GitHub Pages** in your repository under **Settings → Pages → Source: GitHub Actions**, then push to `main`.
+
+</Steps>
+
+> [!TIP] Preview Search Locally
+> Run `npm run build` followed by `npm run preview` to test Pagefind full-text search at `/search`.
+
+![Example post image — click to zoom](../../assets/blog-placeholder-2.jpg)

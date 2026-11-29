@@ -20,6 +20,7 @@
     "test:e2e": "playwright test",
     "verify": "node scripts/verify.mjs",
     "verify:fast": "node scripts/verify.mjs --skip-e2e",
+    "reset-site": "node src/reset/reset-site.mjs",
     "prepare": "husky"
   },
   "lint-staged": {

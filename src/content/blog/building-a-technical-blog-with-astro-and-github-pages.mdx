@@ -181,9 +181,23 @@ Because the GitHub Actions workflow calls the **exact same `npm run verify` scri
 
 ## How to Start Your Own Blog in Minutes
 
-Want to build a similar site for yourself? You can either scaffold a fresh Astro blog or clone [JoelMiller74/JoelMiller74.github.io](https://github.com/JoelMiller74/JoelMiller74.github.io) as a starting point:
+Want to build a similar site for yourself? The easiest way is to **fork** [JoelMiller74/JoelMiller74.github.io](https://github.com/JoelMiller74/JoelMiller74.github.io/fork) directly into your own GitHub account—naming the fork `<your-username>.github.io` so `origin` is already configured for your repository—or scaffold a fresh Astro starter from scratch:
 
 <Tabs syncKey="setup">
+<TabItem label="Fork This Repo (Recommended)">
+
+```powershell
+# 1. Click "Fork" at https://github.com/JoelMiller74/JoelMiller74.github.io/fork
+#    and name your fork: <your-username>.github.io
+# 2. Clone YOUR fork locally:
+git clone https://github.com/<your-username>/<your-username>.github.io.git
+cd <your-username>.github.io
+npm install
+npx playwright install chromium
+npm run verify
+```
+
+</TabItem>
 <TabItem label="Start Fresh with Astro">
 
 ```powershell
@@ -193,31 +207,24 @@ npm run dev
 ```
 
 </TabItem>
-<TabItem label="Clone This Repo as a Template">
-
-```powershell
-git clone https://github.com/JoelMiller74/JoelMiller74.github.io.git my-blog
-cd my-blog
-npm install
-npm run verify
-```
-
-</TabItem>
 </Tabs>
 
 <Steps>
 
-1. **Create a public GitHub repository** named `<your-username>.github.io`.
+1. **Fork the repository** at [JoelMiller74/JoelMiller74.github.io/fork](https://github.com/JoelMiller74/JoelMiller74.github.io/fork) and set the repository name to `<your-username>.github.io` (or create a new empty repo if starting fresh with Astro).
 
-2. **Scaffold or clone the project** using one of the commands above and preview locally with `npm run dev`.
+2. **Clone your fork locally**, install dependencies, and run the interactive reset wizard (`npm run reset-site`) to clear existing posts, swap in generic placeholder brand images, and populate your name, GitHub handle, and bio.
 
-3. **Configure your site URL and identity** in `astro.config.mjs` (`site: 'https://<your-username>.github.io'`) and `src/consts.ts`.
+3. **Run `npm run verify`** to confirm all 7 checks pass with your new settings, then replace the generic images in `src/assets/brand/` with your own artwork.
 
-4. **Enable GitHub Pages** in your repository under **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**.
+4. **Enable GitHub Pages** in your forked repository under **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**.
 
-5. **Push to `main`**—GitHub Actions runs `npm run verify` and publishes your blog automatically.
+5. **Push to `main`**—GitHub Actions runs `npm run verify` and publishes your blog to `https://<your-username>.github.io/` automatically.
 
 </Steps>
+
+> [!TIP] Why Fork Instead of Cloning Directly?
+> Forking on GitHub creates your own repository in one click so `git push` works immediately without manually re-pointing Git remotes—and it makes it easy to pull upstream theme or CI improvements later if you want them.
 
 <details>
 <summary>Explore the repository documentation and key files</summary>

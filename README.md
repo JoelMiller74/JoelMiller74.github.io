@@ -53,6 +53,7 @@ npm run preview
 | `npm run test:e2e`     | Run Playwright E2E smoke tests (`tests/e2e/`)                                         |
 | `npm run verify`       | Run the full deterministic verification suite (format, check, lint, test, build, E2E) |
 | `npm run verify:fast`  | Run all verification checks and build without Playwright E2E                          |
+| `npm run reset-site`   | Interactive wizard to reset posts, branding, and metadata for a new site owner        |
 
 ## Project Structure
 
