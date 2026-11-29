@@ -1,6 +1,6 @@
 // Global site metadata, topic pillars, and helpers.
 
-export const SITE_TITLE = 'JoelMiller74';
+export const SITE_TITLE = 'Joel Miller';
 export const SITE_TAGLINE = 'Microsoft Platforms, Data, AI, DevOps & Architecture';
 export const SITE_DESCRIPTION =
 	'Technical guidance and practical architecture patterns across Microsoft Platforms — focusing on Data Platforms, AI, DevOps, and Cloud Architecture.';
