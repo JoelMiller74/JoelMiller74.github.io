@@ -1,0 +1,315 @@
+{
+  "$schema": "https://frontmatter.codes/frontmatter.schema.json",
+  "frontMatter.framework.id": "astro",
+  "frontMatter.preview.host": "http://localhost:4321",
+  "frontMatter.git.enabled": false,
+  "frontMatter.content.supportedFileTypes": ["md", "mdx"],
+  "frontMatter.content.defaultFileType": "mdx",
+  "frontMatter.content.publicFolder": {
+    "path": "src/assets",
+    "relative": true
+  },
+  "frontMatter.content.pageFolders": [
+    {
+      "title": "Blog Posts",
+      "path": "[[workspace]]/src/content/blog",
+      "previewPath": "blog",
+      "contentTypes": ["blog"]
+    }
+  ],
+  "frontMatter.taxonomy.dateFormat": "yyyy-MM-dd",
+  "frontMatter.taxonomy.contentTypes": [
+    {
+      "name": "blog",
+      "pageBundle": false,
+      "previewPath": "blog",
+      "filePrefix": "",
+      "clearEmpty": true,
+      "fields": [
+        {
+          "title": "Title",
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "title": "Description",
+          "name": "description",
+          "type": "string",
+          "required": true
+        },
+        {
+          "title": "Publish Date",
+          "name": "pubDate",
+          "type": "datetime",
+          "default": "{{now}}",
+          "isPublishDate": true,
+          "required": true
+        },
+        {
+          "title": "Updated Date",
+          "name": "updatedDate",
+          "type": "datetime",
+          "isModifiedDate": true
+        },
+        {
+          "title": "Hero Image",
+          "name": "heroImage",
+          "type": "image",
+          "isPreviewImage": true
+        },
+        {
+          "title": "Category",
+          "name": "category",
+          "type": "choice",
+          "choices": ["Data Platforms", "AI", "DevOps", "Architecture"]
+        },
+        {
+          "title": "Tags",
+          "name": "tags",
+          "type": "tags"
+        },
+        {
+          "title": "Applies To",
+          "name": "appliesTo",
+          "type": "list"
+        },
+        {
+          "title": "Series",
+          "name": "series",
+          "type": "string"
+        },
+        {
+          "title": "Series Order",
+          "name": "seriesOrder",
+          "type": "number"
+        },
+        {
+          "title": "Draft",
+          "name": "draft",
+          "type": "draft",
+          "default": true
+        }
+      ]
+    },
+    {
+      "name": "default",
+      "pageBundle": false,
+      "fields": [
+        {
+          "title": "title",
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "title": "description",
+          "name": "description",
+          "type": "string"
+        },
+        {
+          "title": "pubDate",
+          "name": "pubDate",
+          "type": "datetime"
+        },
+        {
+          "title": "category",
+          "name": "category",
+          "type": "categories"
+        },
+        {
+          "title": "tags",
+          "name": "tags",
+          "type": "tags"
+        },
+        {
+          "title": "appliesTo",
+          "name": "appliesTo",
+          "type": "choice",
+          "choices": ["GitHub Pages", "GitHub Actions", "Astro 7", "Node.js 24"]
+        },
+        {
+          "title": "heroImage",
+          "name": "heroImage",
+          "type": "image"
+        },
+        {
+          "title": "draft",
+          "name": "draft",
+          "type": "draft"
+        }
+      ]
+    }
+  ],
+  "frontMatter.content.snippets": {
+    "Callout Alert": {
+      "description": "Insert a Microsoft Learn–style callout (NOTE, INFO, TIP, IMPORTANT, WARNING, CAUTION, DANGER)",
+      "body": ["> [!{{type}}] {{title}}", "> {{body}}"],
+      "fields": [
+        {
+          "name": "type",
+          "title": "Callout Type",
+          "type": "choice",
+          "choices": ["NOTE", "INFO", "TIP", "IMPORTANT", "WARNING", "CAUTION", "DANGER"],
+          "default": "NOTE"
+        },
+        {
+          "name": "title",
+          "title": "Custom Title (optional)",
+          "type": "string",
+          "single": true,
+          "default": ""
+        },
+        {
+          "name": "body",
+          "title": "Callout Text",
+          "type": "string",
+          "single": false,
+          "default": ""
+        }
+      ]
+    },
+    "Tabs Component": {
+      "description": "Insert a synced multi-tab <Tabs> block (MDX)",
+      "body": [
+        "<Tabs syncKey=\"{{syncKey}}\">",
+        "\t<TabItem label=\"{{tab1Label}}\">",
+        "\t\t{{tab1Body}}",
+        "\t</TabItem>",
+        "\t<TabItem label=\"{{tab2Label}}\">",
+        "\t\t{{tab2Body}}",
+        "\t</TabItem>",
+        "</Tabs>"
+      ],
+      "fields": [
+        {
+          "name": "syncKey",
+          "title": "Sync Key",
+          "type": "string",
+          "single": true,
+          "default": "tools"
+        },
+        {
+          "name": "tab1Label",
+          "title": "Tab 1 Label",
+          "type": "string",
+          "single": true,
+          "default": "Azure CLI"
+        },
+        {
+          "name": "tab1Body",
+          "title": "Tab 1 Content",
+          "type": "string",
+          "single": false,
+          "default": ""
+        },
+        {
+          "name": "tab2Label",
+          "title": "Tab 2 Label",
+          "type": "string",
+          "single": true,
+          "default": "PowerShell"
+        },
+        {
+          "name": "tab2Body",
+          "title": "Tab 2 Content",
+          "type": "string",
+          "single": false,
+          "default": ""
+        }
+      ]
+    },
+    "Steps Walkthrough": {
+      "description": "Insert a numbered <Steps> walkthrough block (MDX)",
+      "body": [
+        "<Steps>",
+        "",
+        "1. **{{step1Title}}**",
+        "",
+        "   {{step1Body}}",
+        "",
+        "2. **{{step2Title}}**",
+        "",
+        "   {{step2Body}}",
+        "",
+        "</Steps>"
+      ],
+      "fields": [
+        {
+          "name": "step1Title",
+          "title": "Step 1 Title",
+          "type": "string",
+          "single": true,
+          "default": "First Step"
+        },
+        {
+          "name": "step1Body",
+          "title": "Step 1 Details",
+          "type": "string",
+          "single": false,
+          "default": ""
+        },
+        {
+          "name": "step2Title",
+          "title": "Step 2 Title",
+          "type": "string",
+          "single": true,
+          "default": "Second Step"
+        },
+        {
+          "name": "step2Body",
+          "title": "Step 2 Details",
+          "type": "string",
+          "single": false,
+          "default": ""
+        }
+      ]
+    },
+    "Mermaid Diagram": {
+      "description": "Insert a Mermaid diagram code fence",
+      "body": ["```mermaid", "{{diagramType}}", "  {{diagramBody}}", "```"],
+      "fields": [
+        {
+          "name": "diagramType",
+          "title": "Diagram Type",
+          "type": "choice",
+          "choices": [
+            "flowchart LR",
+            "flowchart TD",
+            "sequenceDiagram",
+            "stateDiagram-v2",
+            "erDiagram",
+            "classDiagram"
+          ],
+          "default": "flowchart LR"
+        },
+        {
+          "name": "diagramBody",
+          "title": "Diagram Definition",
+          "type": "string",
+          "single": false,
+          "default": "A[\"Source\"] --> B[\"Process\"] --> C[\"Destination\"]"
+        }
+      ]
+    },
+    "Collapsible Details": {
+      "description": "Insert an expandable <details> section",
+      "body": ["<details>", "<summary>{{summary}}</summary>", "", "{{body}}", "", "</details>"],
+      "fields": [
+        {
+          "name": "summary",
+          "title": "Summary Heading",
+          "type": "string",
+          "single": true,
+          "default": "Expandable reference notes"
+        },
+        {
+          "name": "body",
+          "title": "Hidden Content",
+          "type": "string",
+          "single": false,
+          "default": ""
+        }
+      ]
+    }
+  }
+}

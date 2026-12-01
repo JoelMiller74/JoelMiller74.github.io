@@ -1,5 +1,8 @@
 ---
 import { type CollectionEntry, getCollection, render } from 'astro:content';
+import Steps from '../../components/Steps.astro';
+import TabItem from '../../components/TabItem.astro';
+import Tabs from '../../components/Tabs.astro';
 import { estimateReadingTime } from '../../consts';
 import BlogPost from '../../layouts/BlogPost.astro';
 
@@ -71,5 +74,5 @@ const readingTime = estimateReadingTime(post.body);
 	prevPost={prevPost}
 	nextPost={nextPost}
 >
-	<Content />
+	<Content components={{ Steps, TabItem, Tabs }} />
 </BlogPost>

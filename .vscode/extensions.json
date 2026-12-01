@@ -6,7 +6,9 @@
     "github.vscode-github-actions",
     "editorconfig.editorconfig",
     "esbenp.prettier-vscode",
-    "dbaeumer.vscode-eslint"
+    "dbaeumer.vscode-eslint",
+    "eliostruyf.vscode-front-matter",
+    "bierner.emojisense"
   ],
   "unwantedRecommendations": []
 }
