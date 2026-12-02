@@ -1,6 +1,6 @@
 # Documentation Index
 
-This directory contains operational documentation for authoring content, customizing the site, testing, and maintaining the build/deployment pipeline for **Joel Miller's Microsoft Platforms Blog** (`https://joelmiller74.github.io/`).
+This directory contains operational documentation for authoring content, customizing the site, testing, and maintaining the build/deployment pipeline for **Joel Miller's Microsoft Platforms Blog** (`https://joelmiller.us/`).
 
 ## Guides
 

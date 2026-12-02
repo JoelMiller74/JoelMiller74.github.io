@@ -1,6 +1,6 @@
 # Joel Miller — Microsoft Platforms Technical Blog
 
-A static technical blog built with [Astro 7](https://astro.build/) and hosted on **GitHub Pages** at [https://joelmiller74.github.io/](https://joelmiller74.github.io/).
+A static technical blog built with [Astro 7](https://astro.build/) and hosted on **GitHub Pages** at [https://joelmiller.us/](https://joelmiller.us/).
 
 Focused on practical engineering guidance, reference architectures, and lessons learned across **Microsoft Platforms**:
 

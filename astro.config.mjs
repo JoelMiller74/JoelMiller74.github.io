@@ -11,7 +11,7 @@ import { remarkMermaid } from './src/plugins/remark-mermaid.mjs';
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://joelmiller74.github.io',
+	site: 'https://joelmiller.us',
 	integrations: [
 		expressiveCode({
 			themes: ['github-dark-dimmed', 'github-light'],
